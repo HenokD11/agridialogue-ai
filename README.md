@@ -41,7 +41,7 @@ Each version was scored once on 65 expert dialogues over 20 scenarios kept out o
 | First question matches the expert's | 21% | 31% | 26% | 45% |
 | Search results share the decision type | 20% | 33% | 41% | 41% |
 
-The first question improved and the decision type did not. The bench is small, so the gain over 0.1.0 could be chance. See `docs/evaluation_report.md` for intervals and the safety tests.
+The first question improved and the decision type did not. The bench is small, so the gain over 0.1.0 could be chance. Part of it comes from no longer treating a mentioned detail as answered, a rule the baseline and 0.1.0 still use. A simple rule that also does this was not run on the bench, so the bench does not show that the trained planner is needed. See `docs/evaluation_report.md` for intervals and the safety tests.
 
 ## Run it
 

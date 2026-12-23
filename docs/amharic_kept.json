@@ -1,0 +1,84 @@
+{
+ "Amharic training rows, weight 1, C=3; the kept one was chosen on these folds": {
+  "turns": {
+   "am_farmer3": {
+    "mean": 0.41,
+    "ci95_t": [
+     0.329,
+     0.491
+    ],
+    "groups": 102,
+    "n": 226
+   },
+   "am_summary": {
+    "mean": 0.409,
+    "ci95_t": [
+     0.361,
+     0.457
+    ],
+    "groups": 146,
+    "n": 1686
+   }
+  },
+  "summaries": {
+   "am_farmer3": {
+    "mean": 0.419,
+    "ci95_t": [
+     0.334,
+     0.504
+    ],
+    "groups": 102,
+    "n": 226
+   },
+   "am_summary": {
+    "mean": 0.444,
+    "ci95_t": [
+     0.392,
+     0.496
+    ],
+    "groups": 146,
+    "n": 1686
+   }
+  },
+  "both (kept)": {
+   "am_farmer3": {
+    "mean": 0.457,
+    "ci95_t": [
+     0.374,
+     0.54
+    ],
+    "groups": 102,
+    "n": 226
+   },
+   "am_summary": {
+    "mean": 0.44,
+    "ci95_t": [
+     0.391,
+     0.489
+    ],
+    "groups": 146,
+    "n": 1686
+   }
+  },
+  "conversation": {
+   "am_farmer3": {
+    "mean": 0.428,
+    "ci95_t": [
+     0.343,
+     0.513
+    ],
+    "groups": 102,
+    "n": 226
+   },
+   "am_summary": {
+    "mean": 0.435,
+    "ci95_t": [
+     0.384,
+     0.485
+    ],
+    "groups": 146,
+    "n": 1686
+   }
+  }
+ }
+}

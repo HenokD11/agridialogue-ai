@@ -5,7 +5,7 @@ R = release folder, P = private folder. Private outputs go to P/full/amharic. Th
 python experiments/amharic_all.py R P counts                        speaker marks and text sizes
 python experiments/amharic_all.py R P embed                         (GPU node) both embedding models
 python experiments/amharic_all.py R P cv                            nested cross-validation, embeddings and character n-grams
-python experiments/amharic_all.py R P rows                          training rows of the kept setting, for agridialogue_ai.build
+python experiments/amharic_all.py R P rows [out.json]               training rows of the kept setting, for agridialogue_ai.build
 python experiments/amharic_all.py R P gemma <url,url> <parallel>    translate and label a fixed sample with local Gemma
 python experiments/amharic_all.py R P embed-translated              (GPU node) embed the translations
 python experiments/amharic_all.py R P report <out.json>             totals
@@ -165,7 +165,7 @@ KEPT = "b|e5|both|1.0|3"
 def write_rows():
     """Amharic rows of the kept setting. Scores of the four row choices at this weight and C are printed: they are close."""
     from agridialogue_ai.stats import mean_t
-    rows, _, has = load(); E = np.load(OUT / "emb_e5.npz"); F = np.load(OUT / "fits.npz")
+    rows, _, has = load(); kept = {}; E = np.load(OUT / "emb_e5.npz"); F = np.load(OUT / "fits.npz")
     y, f = written(); names = np.array(sorted(set(y)))
     label, fold, scene = (np.array([r[k] for r in rows]) for k in ("label", "fold", "scenario"))
     for k in ("turns", "summaries", "both", "conversation"):
@@ -175,7 +175,9 @@ def write_rows():
             for n in FOLDS:
                 hit[fold == n] = names[F[f"b|e5|{k}|1.0|3#{n}#{v}"].argmax(1)] == label[fold == n]
             got[v] = mean_t(hit[has[v]], list(scene[has[v]]))
-        print(k, got)
+        kept[f"{k}{' (kept)' if k in KEPT.split('|') else ''}"] = got; print(k, got)
+    if len(sys.argv) > 4:
+        Path(sys.argv[4]).write_text(json.dumps({"Amharic training rows, weight 1, C=3; the kept one was chosen on these folds": kept}, indent=1) + "\n")
     views = settings()[KEPT][2]; path = OUT / "training_rows.npz"
     np.savez(path, vector=np.vstack([E[v][has[v]] for v in views]), label=np.concatenate([label[has[v]] for v in views]))
     path.chmod(0o600); print("rows", sum(int(has[v].sum()) for v in views), "interviews", int(np.any([has[v] for v in views], 0).sum()))

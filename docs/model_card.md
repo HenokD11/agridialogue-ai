@@ -37,7 +37,7 @@ See `evaluation_report.md`. In short, on 65 expert dialogues:
 - first question matches the expert's 45% (0.2.0: 26%; 0.1.0: 31%; simple baseline: 21%)
 - search 41% (0.1.0: 33%; simple baseline: 20%)
 
-**The router's gain in cross-validation did not appear on the bench.** The planner's did, but with 49 dialogues the gain over 0.1.0 could be chance. On farmers' own words in cross-validation the planner matches the expert's next topic 39% of the time, against 34% for a simple rule. On the very first question of a chat the two are level.
+**The router's gain in cross-validation did not appear on the bench.** The first question did improve on the bench, but with 49 dialogues the gain over 0.1.0 could be chance. Part of it comes from no longer treating a mentioned detail as answered, a rule the baseline and 0.1.0 still use. A simple rule that also does this was not run on the bench, so the bench does not show that the trained planner is needed. On farmers' own words in cross-validation the planner matches the expert's next topic 39% of the time, against 34% for a simple rule. On the very first question of a chat the two are level.
 
 ## Limits
 

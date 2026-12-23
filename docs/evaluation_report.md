@@ -25,7 +25,7 @@ Ranges are 95% intervals from resampling scenarios.
 - **First question:** 0.3.0 minus the fixed order is +24 points (3 to 44; t interval 1 to 47). Part of the gain comes from no longer treating a mentioned detail as answered. The fixed order and 0.1.0 still use that older rule. The simple rule "ask about a mentioned detail" was not run on the bench, so the bench does not show that the trained model is needed.
 - The search gain is uncertain. The stricter t interval runs from -1 to +17 points.
 - With 20 scenarios, only differences of about 16 to 32 points can be detected reliably.
-- **Confidence does not carry over.** When the router was "sure", it was right 49% of the time on the bench, against 78% in cross-validation.
+- **Confidence does not carry over.** When the router was "sure", it was right 49% of the time on the bench, against 78% in the 0.2.0 cross-validation.
 
 **Where the decision type was wrong**
 
@@ -44,13 +44,13 @@ Ranges are 95% intervals from resampling scenarios.
 
 ## Cross-validation: 5 fixed folds
 
-| Part | 0.1.0 | Now | Gain (95% t interval) |
+| Part | 0.1.0 | 0.2.0 | Gain (95% t interval) |
 |---|---|---|---|
 | Decision type, 439 questions | 64% | 72% | +8 (2 to 13) |
 | First question matches, 605 interviews | 17% | 23% | +6 (2 to 9) |
 | Search ranking score (0 to 1), English | 0.83 | 0.91 | +0.08 (0.03 to 0.13) |
 
-Likely reasons for the gap, not tested: many training questions share a writing style that bench dialogues do not, and the bench is small.
+Likely reasons why the router's gain did not carry over to the bench, not tested: many training questions share a writing style that bench dialogues do not, and the bench is small.
 
 ### Question planner fix, 2026-12-23 (between 0.2.0 and 0.3.0)
 
@@ -122,7 +122,7 @@ Main score: the average of accuracy on 439 written items and on the farmer's fir
 | Translate with Gemma, then the English router | 45% | 44% (300 interviews) |
 | Local Gemma directly on the Amharic | 47% | 49% (300 interviews) |
 
-- These scores choose settings inside the training folds. The one setting now used scores 46% and 44%.
+- These scores choose settings inside the training folds. The one setting now used scores 46% and 44% (`amharic_kept.json`).
 - The gain over 0.2.0 is 15 points (5 to 25) on farmers' words and 10 (3 to 17) on summaries. It brings Amharic level with English on the same interviews (46% and 48%).
 - It is still wrong more than half the time, and no confidence cut-off made it reliable. Amharic messages are therefore never marked "sure".
 - Gemma is not clearly better and adds 1 to 6 seconds a message, so it is not used here.
@@ -163,4 +163,4 @@ A blank rating sheet with 30 bench outputs is ready for two agronomists. It hold
 
 ## Reproduce
 
-`experiments/reproduce.sh <data> <private>` runs every step behind the 0.2.0 numbers, and `experiments/train_all.sh` the steps for 0.3.0, given the restricted data and the local models. Each step was run on its own; neither script has been run from start to finish.
+`experiments/reproduce.sh <data> <private>` runs the checks with the current version, and calls `experiments/train_all.sh` first if its training rows are missing. The 0.2.0 numbers need the code of the 0.2.0 commit, given the restricted data and the local models. Each step was run on its own; neither script has been run from start to finish.

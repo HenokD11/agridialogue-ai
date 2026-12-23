@@ -1,5 +1,5 @@
 #!/bin/bash
-# Regenerate every reported number. Needs the restricted data, the private folder with folds and models, and a Slurm node with L4 GPUs.
+# Regenerate the reported numbers with the current version. Needs the restricted data, the private folder with folds and models, and a Slurm node with L4 GPUs.
 # Usage: experiments/reproduce.sh <data folder> <private folder>
 set -euo pipefail
 D=$1; P=$2; R=$D/release-deidentified; export PYTHONPATH=.
@@ -16,6 +16,7 @@ for part in router planner search; do python experiments/compare.py "$part" "$P"
 python experiments/amharic_and_match.py "$P"
 
 for i in 1 2 3 4 5; do until grep -q listening "$P/server_$i.log"; do sleep 3; done; done
+[ -e "$P/full/planner/training_rows.npz" ] && [ -e "$P/full/amharic/training_rows.npz" ] || experiments/train_all.sh "$D" "$P" "$servers"
 gpu experiments/blind_safety.py "$P/blind_safety.json"
 gpu experiments/blind_safety.py "$P/blind_safety.json" --model
 gpu experiments/safety_end_to_end.py "$R" "$P" "$P/blind_safety_2.json" "$P/safety_e2e_2.json" "$servers"

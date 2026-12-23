@@ -1,7 +1,7 @@
 #!/bin/bash
 # Train and validate on every usable interview, then build the final module. Needs the restricted data and a Slurm node with L4 GPUs.
 # Usage: experiments/train_all.sh <data folder> <private folder> <server,server,...> [--compare]
-# The servers are local Gemma addresses on the L4 node. Run experiments/reproduce.sh first: it makes the folds, the written items and the search passages.
+# The servers are local Gemma addresses on the L4 node. The folds, written items and English vectors must exist: experiments/reproduce.sh makes them, then calls this script.
 # --compare also repeats the classifiers that did not win: Gemma, and fine-tuned E5 and AfroXLMR (about 75 minutes on four T4 GPUs; set T4_NODE).
 set -euo pipefail
 D=$1; P=$2; S=$3; R=$D/release-deidentified; export PYTHONPATH=.
@@ -16,12 +16,13 @@ gpu experiments/amharic_all.py "$R" "$P" embed
 node python experiments/annotate_all.py "$P" questions "$S" 12
 node python experiments/train_planner_all.py label-rest "$P" "$S" 12
 
+if [ "${4:-}" = --compare ]; then node python experiments/train_planner_all.py answered "$P" "$S" 12; fi  # slow; used for one sensitivity check
 python experiments/train_router_all.py "$P" docs/router_all_interviews.json
 python experiments/train_planner_all.py "$P" docs/planner_all_interviews.json
 python experiments/train_planner_all.py kept "$P" docs/planner_kept.json
 python experiments/train_planner_all.py rows "$P"
 python experiments/amharic_all.py "$R" "$P" cv
-python experiments/amharic_all.py "$R" "$P" rows
+python experiments/amharic_all.py "$R" "$P" rows docs/amharic_kept.json
 
 if [ "${4:-}" = --compare ]; then
   T() { srun -w "$T4_NODE" -n1 -c6 --mem=32G --gres=gpu:t4:1 -t 180 /usr/bin/env USE_HUB_KERNELS=0 HF_HUB_OFFLINE=1 "$P/mlenv/bin/python" experiments/finetune_router.py "$@"; }

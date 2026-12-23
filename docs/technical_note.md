@@ -56,7 +56,7 @@ All models run on the project's own server. No model ever sets a fertilizer rate
 | First question matches the expert's | 21% | 31% | 45% |
 | Search results share the decision type | 20% | 33% | 41% |
 
-**The first question improved; the decision type did not.** The bench is small, so the gain over 0.1.0 could be chance. Search shows an early gain.
+**The first question improved; the decision type did not.** The bench is small, so the gain over 0.1.0 could be chance. Part of it comes from no longer treating a mentioned detail as answered, a rule the baseline and 0.1.0 still use. A simple rule that also does this was not run on the bench, so the bench does not show that the trained planner is needed. Search shows an early gain.
 
 **Safety improved.** On unseen invented messages, word rules alone stopped 15 of 55 risky ones; adding the local model stopped 53 of 55. In a second set of 144 through the whole module, all 32 urgent messages were caught and no reply showed an ungrounded rate or a pesticide.
 
