@@ -1,28 +1,50 @@
-# Model card: AgriDialogue AI 0.1.0
+# Model card: AgriDialogue AI 0.2.0 (D6)
 
-## Models
+**Status:** tested prototype, readiness level 4. Not connected to a live bot. No farmer has used it.
 
-- **Router:** crop names by rule; decision type by logistic regression on word and character features. Trained on 160 scenario briefs and 281 studio questions.
-- **Question planner:** how often each detail appears in an expert's first three questions, by decision type. Trained on 1,055 field interviews.
-- **Search:** word and character TF-IDF merged by rank, over 1,840 documents.
+## Intended use
 
-No large language model is used, and nothing was fine-tuned.
+- Choosing the next question to ask a farmer about teff, wheat, maize or sorghum
+- Passing risky or unanswered questions to an expert, with the conversation attached
+- Drafting a sourced reply **for an expert to edit**
 
-## Data checks
+## Do not use it for
 
-- Bench dialogues were removed from training by id and by matching opening question.
-- Of the 1,840 searchable documents, only 5 are expert-agreed or approved. The module will not base advice on the others, so it usually asks or escalates.
-- Of 2,265 reviewed field cases, 2,235 carry a send-back verdict, mostly for split sittings or missing transcripts. They are used to learn question patterns, not as advice.
+- Advice to farmers without an expert
+- Choosing a fertilizer rate or a pesticide with a model
+- Amharic service, until native speakers have checked the text
+- Measuring what farmers ask about most: experts were given the scenarios
+- A pilot without the local safety model running
 
-## Known limits
+## Parts
 
-- The English interviews are machine transcribed and machine translated. Speaker labels are sometimes swapped.
-- The planner spots details with keyword rules, which miss unusual wording.
-- The bench is in English and covers highland farms only. Amharic is limited to crop names, and Amharic performance is not measured.
-- Search is scored on matching decision type, not on whether the advice would be useful.
-- The bench was scored during development, after two planner changes: more training data, and a fix to how given details are recognised. Treat the results as development figures.
-- Safety rules are pattern based. They need expert review before any pilot.
+| Part | Method | Built from | Licence |
+|---|---|---|---|
+| Router | Multilingual E5 embeddings and logistic regression | 439 scenario briefs and studio questions | E5: MIT |
+| Question planner | Logistic regression per detail, with a checklist | 605 field interviews, transcribed and machine translated | |
+| Search | Word search joined with E5 | 10 passages from one ICARDA and ARARI guide | Guide: CC BY 4.0 |
+| Safety | Word rules, then Gemma 4 31B run locally | Rules and a prompt | Gemma: Apache 2.0 |
+| Drafting | Gemma 4 31B, with MiniCheck checking each claim | Not trained by us | MiniCheck: MIT |
+| Rates | HaFAS for teff, wheat and sorghum; DST for maize | Tested with stand-ins only | |
 
-## Not suitable for
+Nothing was fine-tuned. All 65 bench dialogues and close copies were kept out of training. The Gemma, E5 and MiniCheck versions are pinned.
 
-Giving advice to farmers without an expert, or measuring what farmers ask about most. Experts were given scenarios to take to the field, so case counts reflect the collection plan.
+## Results
+
+See `evaluation_report.md`. In short, on 65 expert dialogues:
+
+- decision type 38% (0.1.0: 44%; simple baseline: 24%)
+- first question matches the expert's 26% (0.1.0: 31%; simple baseline: 21%)
+- search 41% (0.1.0: 33%; simple baseline: 20%)
+
+**The router and planner gains seen in cross-validation did not appear on the bench.**
+
+## Limits
+
+- **Only 3 expert-agreed answers exist**, so nearly every conversation ends with an expert.
+- The router missed all 16 risk management dialogues, and its confidence is unreliable on new dialogues.
+- Amharic messages never get a trusted decision type (35% right, against 30% by guessing).
+- The bench is English and covers highland farms.
+- The planner's checklist was written from general agronomy, not by an agronomist on this project.
+- Names may remain in the source tables. They must be checked before the data is shared.
+- Safety tests used invented messages written by AI.

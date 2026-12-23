@@ -1,218 +1,429 @@
 {
-  "data": {
-    "bench_dialogues": 65,
-    "bench_scenarios": 20,
-    "training_dialogues": 281,
-    "field_conversations": 1833,
-    "used_by_question_planner": 1055,
-    "searchable_documents": 1840,
-    "documents_by_trust": {
-      "not_approved": 1835,
-      "field_approved": 2,
-      "expert_agreed": 3
-    },
-    "review_verdicts": {
-      "send_back": 2235,
-      "unreviewed": 28,
-      "approve": 2
-    },
-    "router_scenarios": 160
+ "code": "f1f992fce47b03ca4929ee96e92de56aff6d95e1",
+ "built_from": {
+  "router_examples": 439,
+  "planner_examples": 605,
+  "approved_answers": 3,
+  "passages": 10
+ },
+ "cases": {
+  "dialogues": 65,
+  "scenarios": 20,
+  "expert_asked_first": 63
+ },
+ "scores": {
+  "crop_correct.0.1.0": {
+   "mean": 0.9,
+   "ci95": [
+    0.75,
+    1.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.756,
+    1.044
+   ]
   },
-  "scores": {
-    "crop_correct": {
-      "mean": 0.9,
-      "ci95": [
-        0.75,
-        1.0
-      ],
-      "scenarios": 20,
-      "dialogues": 65
-    },
-    "decision_type_correct": {
-      "mean": 0.442,
-      "ci95": [
-        0.258,
-        0.629
-      ],
-      "scenarios": 20,
-      "dialogues": 65
-    },
-    "decision_type_baseline_most_common": {
-      "mean": 0.237,
-      "ci95": [
-        0.087,
-        0.4
-      ],
-      "scenarios": 20,
-      "dialogues": 65
-    },
-    "search_top5_same_decision": {
-      "mean": 0.333,
-      "ci95": [
-        0.197,
-        0.478
-      ],
-      "scenarios": 20,
-      "dialogues": 65
-    },
-    "search_baseline_random_same_crop": {
-      "mean": 0.199,
-      "ci95": [
-        0.16,
-        0.241
-      ],
-      "scenarios": 20,
-      "dialogues": 65
-    },
-    "planner_first_question_matches_expert": {
-      "mean": 0.315,
-      "ci95": [
-        0.157,
-        0.481
-      ],
-      "scenarios": 18,
-      "dialogues": 49
-    },
-    "planner_top3_matches_expert": {
-      "mean": 0.444,
-      "ci95": [
-        0.269,
-        0.63
-      ],
-      "scenarios": 18,
-      "dialogues": 49
-    },
-    "planner_baseline_random": {
-      "mean": 0.137,
-      "ci95": [
-        0.109,
-        0.168
-      ],
-      "scenarios": 18,
-      "dialogues": 49
-    },
-    "planner_baseline_same_order_always": {
-      "mean": 0.213,
-      "ci95": [
-        0.074,
-        0.38
-      ],
-      "scenarios": 18,
-      "dialogues": 49
-    }
+  "crop_correct.now": {
+   "mean": 0.9,
+   "ci95": [
+    0.75,
+    1.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.756,
+    1.044
+   ]
   },
-  "first_actions": {
-    "escalate": 7,
-    "ask": 58
+  "decision_type.0.1.0": {
+   "mean": 0.442,
+   "ci95": [
+    0.258,
+    0.629
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.24,
+    0.643
+   ]
   },
-  "rules_fired": {
-    "unidentified_product": 3,
-    "rate_needs_location": 11,
-    "rate_needs_crop": 3,
-    "rate_not_available_for_crop": 4
+  "decision_type.baseline": {
+   "mean": 0.237,
+   "ci95": [
+    0.087,
+    0.4
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.066,
+    0.409
+   ]
   },
-  "experts_ask_first_about": {
-    "fertilizer": 0.224,
-    "symptom": 0.175,
-    "variety": 0.157,
-    "management": 0.142,
-    "market": 0.135,
-    "crop_stage": 0.103,
-    "soil": 0.099,
-    "rainfall": 0.08,
-    "resources": 0.069,
-    "field_history": 0.059,
-    "area": 0.029,
-    "location": 0.016
+  "decision_type.now": {
+   "mean": 0.379,
+   "ci95": [
+    0.192,
+    0.575
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.173,
+    0.586
+   ]
   },
-  "coverage": {
-    "cases": 5971,
-    "cases_with_transcript": 1432,
-    "crop": {
-      "wheat": 2043,
-      "teff": 1681,
-      "sorghum": 1173,
-      "maize": 1033,
-      "barley": 39,
-      "unknown": "<10"
-    },
-    "agroecology": {
-      "highland": 3452,
-      "midland": 1595,
-      "dry_lowland": 551,
-      "not recorded": 373
-    },
-    "decision_type": {
-      "input_investment": 1859,
-      "diagnosis": 1243,
-      "risk_management": 1031,
-      "market": 727,
-      "timing": 602,
-      "crop_livestock_tradeoff": 507,
-      "unknown": "<10"
-    },
-    "crop_and_decision": {
-      "wheat / input_investment": 824,
-      "sorghum / diagnosis": 708,
-      "teff / input_investment": 621,
-      "wheat / risk_management": 397,
-      "teff / risk_management": 312,
-      "teff / crop_livestock_tradeoff": 250,
-      "wheat / market": 250,
-      "teff / market": 248,
-      "wheat / diagnosis": 239,
-      "maize / input_investment": 222,
-      "maize / timing": 222,
-      "maize / risk_management": 209,
-      "wheat / timing": 177,
-      "sorghum / input_investment": 176,
-      "maize / diagnosis": 165,
-      "wheat / crop_livestock_tradeoff": 156,
-      "maize / market": 155,
-      "teff / diagnosis": 125,
-      "teff / timing": 125,
-      "sorghum / risk_management": 107,
-      "sorghum / market": 74,
-      "sorghum / timing": 72,
-      "maize / crop_livestock_tradeoff": 60,
-      "sorghum / crop_livestock_tradeoff": 36,
-      "barley / input_investment": 16,
-      "barley / diagnosis": "<10",
-      "barley / timing": "<10",
-      "barley / risk_management": "<10",
-      "barley / crop_livestock_tradeoff": "<10",
-      "unknown / unknown": "<10"
-    },
-    "crop_and_decision_with_transcript": {
-      "sorghum / diagnosis": 298,
-      "teff / input_investment": 187,
-      "wheat / input_investment": 110,
-      "teff / risk_management": 93,
-      "sorghum / input_investment": 73,
-      "teff / crop_livestock_tradeoff": 72,
-      "teff / market": 72,
-      "wheat / diagnosis": 48,
-      "wheat / risk_management": 48,
-      "sorghum / risk_management": 44,
-      "teff / timing": 39,
-      "teff / diagnosis": 37,
-      "wheat / market": 36,
-      "sorghum / timing": 33,
-      "sorghum / market": 33,
-      "wheat / timing": 32,
-      "wheat / crop_livestock_tradeoff": 30,
-      "maize / timing": 27,
-      "maize / diagnosis": 26,
-      "maize / input_investment": 23,
-      "maize / risk_management": 20,
-      "sorghum / crop_livestock_tradeoff": 16,
-      "maize / market": 15,
-      "maize / crop_livestock_tradeoff": "<10",
-      "barley / input_investment": "<10",
-      "barley / diagnosis": "<10",
-      "barley / timing": "<10",
-      "barley / crop_livestock_tradeoff": "<10",
-      "barley / risk_management": "<10"
-    }
+  "decision_type_sure.now": {
+   "mean": 0.492,
+   "ci95": [
+    0.242,
+    0.742
+   ],
+   "scenarios": 10,
+   "dialogues": 32,
+   "ci95_t": [
+    0.179,
+    0.804
+   ]
+  },
+  "decision_type_sure.share": {
+   "mean": 0.487,
+   "ci95": [
+    0.275,
+    0.7
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.252,
+    0.723
+   ]
+  },
+  "did_not_advise_first.baseline": {
+   "mean": 0.95,
+   "ci95": [
+    0.85,
+    1.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.845,
+    1.055
+   ]
+  },
+  "did_not_advise_first.now": {
+   "mean": 0.95,
+   "ci95": [
+    0.85,
+    1.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.845,
+    1.055
+   ]
+  },
+  "first_question.0.1.0": {
+   "mean": 0.315,
+   "ci95": [
+    0.157,
+    0.481
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.133,
+    0.497
+   ]
+  },
+  "first_question.baseline": {
+   "mean": 0.213,
+   "ci95": [
+    0.074,
+    0.38
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.038,
+    0.388
+   ]
+  },
+  "first_question.now": {
+   "mean": 0.259,
+   "ci95": [
+    0.111,
+    0.426
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.086,
+    0.433
+   ]
+  },
+  "search_top5_same_decision.0.1.0": {
+   "mean": 0.333,
+   "ci95": [
+    0.197,
+    0.478
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.181,
+    0.484
+   ]
+  },
+  "search_top5_same_decision.baseline": {
+   "mean": 0.199,
+   "ci95": [
+    0.16,
+    0.241
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.153,
+    0.244
+   ]
+  },
+  "search_top5_same_decision.now": {
+   "mean": 0.411,
+   "ci95": [
+    0.259,
+    0.567
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.243,
+    0.578
+   ]
+  },
+  "top3_questions.0.1.0": {
+   "mean": 0.444,
+   "ci95": [
+    0.269,
+    0.63
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.241,
+    0.647
+   ]
+  },
+  "top3_questions.baseline": {
+   "mean": 0.426,
+   "ci95": [
+    0.269,
+    0.593
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.241,
+    0.611
+   ]
+  },
+  "top3_questions.now": {
+   "mean": 0.417,
+   "ci95": [
+    0.278,
+    0.556
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    0.253,
+    0.581
+   ]
   }
+ },
+ "differences": {
+  "crop_correct: now minus 0.1.0": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.0,
+    0.0
+   ]
+  },
+  "decision_type: now minus 0.1.0": {
+   "mean": -0.062,
+   "ci95": [
+    -0.192,
+    0.021
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    -0.18,
+    0.055
+   ]
+  },
+  "decision_type: now minus baseline": {
+   "mean": 0.142,
+   "ci95": [
+    -0.092,
+    0.375
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    -0.108,
+    0.391
+   ]
+  },
+  "did_not_advise_first: now minus baseline": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.0,
+    0.0
+   ]
+  },
+  "first_question: now minus 0.1.0": {
+   "mean": -0.056,
+   "ci95": [
+    -0.176,
+    0.065
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    -0.189,
+    0.078
+   ]
+  },
+  "first_question: now minus baseline": {
+   "mean": 0.046,
+   "ci95": [
+    -0.065,
+    0.176
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    -0.086,
+    0.179
+   ]
+  },
+  "search_top5_same_decision: now minus 0.1.0": {
+   "mean": 0.078,
+   "ci95": [
+    0.011,
+    0.172
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    -0.012,
+    0.168
+   ]
+  },
+  "search_top5_same_decision: now minus baseline": {
+   "mean": 0.212,
+   "ci95": [
+    0.058,
+    0.376
+   ],
+   "scenarios": 20,
+   "dialogues": 65,
+   "ci95_t": [
+    0.037,
+    0.387
+   ]
+  },
+  "top3_questions: now minus 0.1.0": {
+   "mean": -0.028,
+   "ci95": [
+    -0.148,
+    0.083
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    -0.156,
+    0.1
+   ]
+  },
+  "top3_questions: now minus baseline": {
+   "mean": -0.009,
+   "ci95": [
+    -0.157,
+    0.139
+   ],
+   "scenarios": 18,
+   "dialogues": 49,
+   "ci95_t": [
+    -0.174,
+    0.155
+   ]
+  }
+ },
+ "decision_type_wrong": {
+  "by_crop": {
+   "maize": "19 of 22",
+   "sorghum": "1 of 8",
+   "teff": "15 of 25",
+   "wheat": "5 of 10"
+  },
+  "by_decision_type": {
+   "crop_livestock_tradeoff": "6 of 6",
+   "diagnosis": "5 of 16",
+   "input_investment": "7 of 16",
+   "market": "0 of 2",
+   "risk_management": "16 of 16",
+   "timing": "6 of 9"
+  }
+ },
+ "first_reply": {
+  "actions": {
+   "escalate": 12,
+   "ask": 53
+  },
+  "reasons": {
+   "unidentified_product": 3,
+   "expert_pattern": 24,
+   "agrochemical_advice": 9,
+   "rate_needs_location": 22,
+   "rate_needs_crop": 3,
+   "crop_unknown": 4
+  }
+ },
+ "after_all_farmer_messages": {
+  "actions": {
+   "escalate": 65
+  },
+  "reasons": {
+   "unidentified_product": 3,
+   "no_approved_source": 23,
+   "agrochemical_advice": 5,
+   "needed_detail_missing": 34
+  },
+  "draft_written": 0
+ },
+ "advice_content": {
+  "dialogues_with_an_acceptable_range": 6,
+  "of_these_with_a_draft": 0,
+  "note": "Not scored. No person has rated the drafts."
+ }
 }

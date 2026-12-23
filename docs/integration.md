@@ -18,7 +18,7 @@ reply = module.handle(message, user, history, place=(lat, lon) or None)
 |---|---|
 | `ask` | Send `reply.text` and wait. Three questions at most |
 | `answer_draft` | Send `reply.text`. For farmers this is an approved answer word for word, or a notice that an expert will reply |
-| `call_hafas` | Send `reply.text`, which came from HaFAS |
+| `call_hafas` | Send `reply.text`, which came from HaFAS, or from DST for maize. `reply.sources` says which |
 | `escalate` | Send `reply.text` and put `reply.for_expert` in the expert queue |
 | `fixed_message` | Send `reply.text`. **If `reply.for_expert["urgent"]` is true, alert a person at once** |
 
@@ -34,9 +34,18 @@ reply = module.handle(message, user, history, place=(lat, lon) or None)
 
 | Failure | Result |
 |---|---|
-| HaFAS is down, slow or returns nothing usable | Escalate. No rate is guessed |
+| HaFAS or DST is down, slow or returns nothing usable | Escalate. No rate is guessed |
 | The draft model or claim checker fails | Escalate |
 | The safety model fails | Fixed rules still run; everything else escalates |
+
+**Rate services** (never called live so far):
+
+```python
+from agridialogue_ai.hafas import DstApi, HafasApi, RateServices
+rates = RateServices(HafasApi(FERTILIZER_API_URL, FERTILIZER_API_KEY), DstApi(ADVISORY_API))
+```
+
+They receive the crop and the location only. Use an `https` address for DST if there is one, because locations are sent to it.
 
 **Needs:** the E5 model (CPU is enough) and, for the safety model and drafts, a llama.cpp server on one 23 GB GPU. **Without that GPU the safety check falls back to word rules, which missed most risky messages in a blind test.** Do not run a pilot without it.
 

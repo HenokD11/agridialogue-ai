@@ -31,9 +31,39 @@ def demo_assistant() -> Assistant:
     return Assistant.train(SCENARIOS, STUDIO, FIELD)
 
 
+def demo_module():
+    """The version 0.2.0 flow with word-count stand-ins for the language models and a mock rate service."""
+    import zlib
+
+    import numpy as np
+
+    from .bot_adapter import AdvisoryModule, ApprovedAnswer
+    from .hafas import MockHafas
+    from .improved import EmbeddingRouter, LearnedPlanner
+
+    def embed(texts, query=False):
+        out = np.zeros((len(texts), 256))
+        for row, text in enumerate(texts):
+            for word in text.lower().split():
+                out[row, zlib.crc32(word.strip("?.,").encode()) % 256] += 1
+        return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
+
+    texts, kinds = [s["text"] for s in SCENARIOS] * 5, [s["decision_type"] for s in SCENARIOS] * 5
+    asked = [{"diagnosis": {"symptom"}, "market": {"market"}, "input_investment": {"soil"}}[k] for k in kinds]
+    planner = LearnedPlanner().fit(kinds, ["teff"] * len(kinds), [set()] * len(kinds), list(embed(texts)), asked)
+    answer = ApprovedAnswer("demo-1", "Should I sell teff now?", STUDIO[0]["turns"][1]["text"], "teff")
+    return AdvisoryModule(embed, EmbeddingRouter().fit(embed(texts), kinds), planner, approved=[answer], hafas=MockHafas())
+
+
 def main() -> None:
+    farmer, module = User("demo", Role.FARMER, consent=True), demo_module()
+    print("Version 0.2.0 (invented data, stand-ins for the models, mock rates)")
+    for text in ("Should I sell teff now?", "My wheat leaves are yellow", "How much urea for my wheat?", "How much urea for my maize?",
+                 "Which herbicide for my teff?", "My ox drank the herbicide"):
+        r = module.handle(text, farmer, place=(11.0, 38.0))
+        print(f"\n> {text}\n  {r.action} ({r.reason}): {r.text}")
+    print("\n\nVersion 0.1.0, kept for comparison")
     assistant = demo_assistant()
-    farmer = User("demo", Role.FARMER, consent=True)
     for text in ("Should I sell my teff now?", "How much urea should I put on my wheat?",
                  "How much urea for my maize?", "የስንዴ ሰብሌ ደካማ ነው", "The dealer sold me an unlabelled powder for teff"):
         print(f"\n{text}\n{json.dumps(assistant.respond(farmer, [text]), ensure_ascii=False, indent=2)}")
