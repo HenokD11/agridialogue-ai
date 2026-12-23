@@ -16,7 +16,7 @@ gpu experiments/amharic_all.py "$R" "$P" embed
 node python experiments/annotate_all.py "$P" questions "$S" 12
 node python experiments/train_planner_all.py label-rest "$P" "$S" 12
 
-if [ "${4:-}" = --compare ]; then node python experiments/train_planner_all.py answered "$P" "$S" 12; fi  # slow; used for one sensitivity check
+if [ "${4:-}" = --compare ]; then node python experiments/train_planner_all.py answered "$P" "$S" 12 || echo "Stopped early: the rows saved so far are used."; fi  # over an hour; one sensitivity check
 python experiments/train_router_all.py "$P" docs/router_all_interviews.json
 python experiments/train_planner_all.py "$P" docs/planner_all_interviews.json
 python experiments/train_planner_all.py kept "$P" docs/planner_kept.json
