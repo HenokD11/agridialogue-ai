@@ -5,14 +5,17 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
+
 from .bot_adapter import AdvisoryModule, ApprovedAnswer
-from .data import field_conversations, opener, questions, read_csv, read_studio, speaker_turns
+from .data import opener, read_csv, read_studio
 from .embed import Embedder
-from .improved import EmbeddingRouter, HybridSearch, LearnedPlanner
+from .improved import SLOTS, EmbeddingRouter, HybridSearch, NextDetailPlanner
 from .knowledge import Document, split_passages
-from .slots import find_slots
 
 MODEL = "multilingual-e5-large-instruct"
+PLANNER_ROWS = "full/planner/training_rows.npz"
+AMHARIC_ROWS = "full/amharic/training_rows.npz"
 
 
 def build(release: Path, private: Path, embedder: Embedder | None = None, **options) -> AdvisoryModule:
@@ -24,26 +27,15 @@ def build(release: Path, private: Path, embedder: Embedder | None = None, **opti
     kind = lambda r: (r.get("decisionContext") or {}).get("decision_type")
     texts = [f"{s['title']} {s['text']}" for s in scenarios.values()] + [opener(r) for r in studio if kind(r)]
     labels = [s["decision_type"] for s in scenarios.values()] + [kind(r) for r in studio if kind(r)]
-    router = EmbeddingRouter().fit(embed(texts, query=True), labels)
+    with np.load(private / AMHARIC_ROWS) as z:  # Amharic interview texts, written by experiments/amharic_all.py rows
+        amharic = z["vector"], z["label"].tolist()
+    router = EmbeddingRouter().fit(embed(texts, query=True), labels, amharic)
 
-    cases = {c["release_id"]: c for c in read_csv(release / "cases.csv")}
-    rows = []
-    for f in field_conversations(read_csv(release / "reviews.csv"), list(cases.values())):
-        sid, before, first = cases[f["id"]]["scenario_id"], [], ""
-        if not f["good_for_questions"] or sid not in scenarios:
-            continue
-        for who, said in speaker_turns(f["text"]):
-            if who == "expert" and questions(said):
-                first = questions(said)[0]
-                break
-            if who == "farmer":
-                before.append(said)
-        if find_slots(first):
-            brief = scenarios[sid]["text"]
-            rows.append((f["decision_type"], f["crop"], find_slots(brief + "\n" + " ".join(before)), sid, find_slots(first)))
-    ids = sorted({r[3] for r in rows})
-    vector = dict(zip(ids, embed([scenarios[i]["text"] for i in ids], query=True)))
-    planner = LearnedPlanner().fit([r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows], [vector[r[3]] for r in rows], [r[4] for r in rows])
+    with np.load(private / PLANNER_ROWS) as z:  # one row per expert question, written by experiments/train_planner_all.py rows
+        r = {k: z[k] for k in z.files}
+    assert r["details"].tolist() == SLOTS, "The planner rows were made with another list of details. Write them again."
+    sets = lambda key: [{s for s, on in zip(SLOTS, row) if on} for row in r[key]]
+    planner = NextDetailPlanner().fit(r["kind"].tolist(), r["crop"].tolist(), sets("mentioned"), sets("last"), sets("asked"), r["count"], r["vector"], r["target"].tolist())
 
     approved = [ApprovedAnswer(r["id"], opener(r), " ".join(t["text"] for t in r["turns"] if t.get("intent") == "advise" and (t.get("text") or "").strip()),
                                r["metadata"]["crop"]) for r in studio if r["status"] == "l2_agreed"]
@@ -56,7 +48,7 @@ def build(release: Path, private: Path, embedder: Embedder | None = None, **opti
         print(d["id"], "passages kept", len(kept), "left out", dropped)
     search = HybridSearch(documents, embed([d["text"] for d in documents])) if documents else None
     module = AdvisoryModule(embed, router, planner, search, [a for a in approved if a.answer.strip()], **options)
-    module.counts = {"router_examples": len(texts), "planner_examples": len(rows), "approved_answers": len(module.approved), "passages": len(documents)}
+    module.counts = {"router_examples": len(texts), "amharic_router_examples": len(amharic[1]), "planner_examples": len(r["target"]), "approved_answers": len(module.approved), "passages": len(documents)}
     return module
 
 

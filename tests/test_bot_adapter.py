@@ -6,7 +6,7 @@ import pytest
 
 from agridialogue_ai.bot_adapter import QUESTIONS_AM, AdvisoryModule, ApprovedAnswer, Turn
 from agridialogue_ai.hafas import DstApi, HafasApi, MockHafas, RateServices, get_rate
-from agridialogue_ai.improved import SLOTS, EmbeddingRouter, HybridSearch, LearnedPlanner
+from agridialogue_ai.improved import SLOTS, EmbeddingRouter, HybridSearch, NextDetailPlanner
 from agridialogue_ai.knowledge import Document, split_passages
 from agridialogue_ai.roles import PERMISSIONS, AccessDenied, Role, User
 from agridialogue_ai.safety import MESSAGES
@@ -39,7 +39,8 @@ def make():
     texts = ["leaves are yellow", "plants have spots", "sell now or store", "trader offers a price"] * 3
     kinds = ["diagnosis", "diagnosis", "market", "market"] * 3
     router = EmbeddingRouter().fit(embed(texts), kinds)
-    planner = LearnedPlanner().fit(kinds, ["wheat"] * 12, [set()] * 12, embed(texts), [{"symptom"} if k == "diagnosis" else {"market"} for k in kinds])
+    none = [set()] * 12
+    planner = NextDetailPlanner().fit(kinds, ["wheat"] * 12, none, none, none, [0] * 12, embed(texts), ["symptom" if k == "diagnosis" else "market" for k in kinds])
     docs = [{"id": "d1", "text": STORE, "trust": "licensed_document", "crops": ("wheat",), "citation": {"title": "Invented guide", "page": 1}},
             {"id": "d2", "text": "Expert: is it wet? store grain dry wheat", "trust": "not_approved", "crops": ("wheat",)}]
     def build(**kw):
@@ -57,11 +58,16 @@ def chat(module, messages, user=FARMER, **kw):
     return reply
 
 
-def test_question_fits_the_kind_of_problem(make):
+def test_first_question_fits_the_problem(make):
+    for text, slot in (("My wheat leaves are yellow", "symptom"), ("A trader offers me a price for wheat", "market")):
+        assert make().handle(text, FARMER).text in {QUESTIONS[slot], FOLLOW_UPS[slot]}
+
+
+def test_questions_do_not_repeat(make):
     m, history = make(), []
     for text in ("My wheat leaves are yellow", "a", "b"):
         r = m.handle(text, FARMER, history)
-        assert r.text not in {QUESTIONS["market"], QUESTIONS["resources"], QUESTIONS["area"]}
+        assert r.action == "ask" and r.text not in {t.text for t in history}
         history += [Turn("farmer", text), Turn("bot", r.text)]
 
 
@@ -122,8 +128,8 @@ def test_three_questions_at_most_and_no_repeats(make):
     assert m.handle("c", FARMER, history).action != "ask"
 
 
-def test_stops_early_when_nothing_useful_is_left(make):
-    assert chat(make(), DETAILS[:3]).action == "answer_draft"  # a market problem has two useful details
+def test_stops_early_when_every_detail_is_answered(make):
+    assert make(details=lambda text: set(SLOTS)).handle(DETAILS[0], FARMER).action == "answer_draft"
 
 
 def test_draft_goes_to_the_expert_not_the_farmer(make):

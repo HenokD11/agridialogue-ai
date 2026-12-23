@@ -4,9 +4,9 @@ Indicator: SP02, AoW01. Overall: **a tested prototype that meets some parts. The
 
 | Part of the indicator | Status | Evidence | Still missing |
 |---|---|---|---|
-| AI/ML analytics modules | **Met** | `agridialogue_ai/`, 184 passing tests, `docs/analytics.json` | |
+| AI/ML analytics modules | **Met** | `agridialogue_ai/`, 205 passing tests, `docs/analytics.json` | |
 | Field experimentation data | **Not met** | A HaFAS client is written. Its developers report field trial calibration (`research_report.md`, R9) | A live HaFAS connection, and written confirmation of which trials each crop layer uses. This module was not trained on trial data |
-| Q&A entries | **Met** | 605 field interviews and 439 written questions used (`data_audit.md`) | Expert approval: only 3 answers are agreed |
+| Q&A entries | **Met** | 1,085 field interviews and 439 written questions train the module; 1,776 interviews were used in testing (`evaluation_report.md`) (`data_audit.md`) | Expert approval: only 3 answers are agreed |
 | Tailored content generation | **Partly met** | Questions depend on crop, problem and what is known. Sourced drafts work on invented examples | Approved content. No draft was written for any of the 65 bench dialogues |
 | Various contexts | **Partly met** | Four crops, six decision types | Lowland testing, Amharic testing |
 | Various users | **Partly met** | Five roles, mapped to the live bot's roles | Use by real users |

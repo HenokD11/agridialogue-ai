@@ -69,6 +69,65 @@ The rows above and the bench used a planner that treated a detail as known once 
 
 Totals: `planner_rule_results.json`. Code: `experiments/planner_rule.py`.
 
+## Training on every usable interview, 2026-12-23 (version 0.3.0)
+
+Of 2,265 reviews, 432 have no conversation text and 57 belong to scenarios kept out for the bench. That leaves 1,776 interviews over 147 scenarios. Local Gemma labelled the topic of each question the adviser asked. Every score below is on folds that were not trained on, with settings chosen inside the training folds. The input is only what the farmer said, not the scenario text, so these figures are lower than the ones above and closer to real use.
+
+### Next question
+
+1,378 interviews have a usable question about a detail after the farmer had spoken. 1,085 of them have one about a *new* detail; those 2,160 questions train the final planner, against 605 before.
+
+| Matches the expert's next new topic, 1,085 interviews | First choice | In top 3 |
+|---|---|---|
+| Planner 0.2.0, with the answered-details fix | 25% (21 to 28) | 49% |
+| Simple rule: ask about a mentioned detail, commonest first | 34% (30 to 38) | 61% |
+| **Planner 0.3.0** | **39%** (36 to 43) | **67%** |
+
+- The gain over the simple rule is 5 points (2 to 8). Its settings were chosen on these folds. Choosing them inside the training folds gives the same 39%.
+- **It does not help with the first question in a chat.** In 809 of these 1,085 cases the expert had already asked something before the farmer spoke, which does not happen in the bot. On the 276 true first questions the planner (33%) and the rule (34%) are level. On second and third questions the planner is ahead, 39% against 33%.
+- **It depends on who labels the question.** With word rules instead of Gemma, the gain over the rule is 1 point (-3 to +4), and on true first questions the 0.2.0 planner scores higher (36% against 29%, 144 cases, could be chance).
+- Two interviews on the same scenario choose the same topic about 27% of the time, so a perfect score is not possible. The data does not say which expert asked, and the true limit is not known.
+- The checklist per decision type was removed. With it the best score was 37%. Experts went outside it in 27% of cases, and the planner does in 29%.
+- The planner now nearly always asks three questions before a draft.
+- A match means the same topic. No agronomist has judged the questions, and Gemma's labels were checked on invented questions only.
+
+### Decision type
+
+Main score: the average of accuracy on 439 written items and on the farmer's first three turns (1,619 interviews).
+
+| Model | Written items | Farmer's first three turns | Gain in main score (95% t interval) |
+|---|---|---|---|
+| Always the commonest type | 35% | 30% | |
+| **Frozen E5 and logistic regression (kept)** | 72% | 45% | |
+| Fine-tuned E5, best of 3 training sets | 71% | 43% | -1.3 (-3.8 to +1.1) |
+| Fine-tuned AfroXLMR-76L, best of 3 | 69% | 41% | -3.9 (-7.0 to -0.8) |
+| Local Gemma, no examples | 56% | 47% | -7.4 (-12.7 to -2.1) |
+| Local Gemma, 8 written examples | 63% | 48% | -3.6 (-8.0 to +0.9) |
+| E5, word counts and Gemma joined, settings chosen inside the folds | 71% | 50% | +2.2 (-0.8 to +5.2) |
+
+- **Nothing clearly beat the model already in use, so it stays.** The interviews do not help it: there are 1,776 of them, but only 147 scenarios and so 147 separate labels.
+- The joined model did gain on farmers' words alone, by 5.0 points (1.5 to 8.6). That was a secondary score. It is a lead to test on new data, and it needs the Gemma server for every message.
+- **Confidence is weaker on farmers' words.** When the router is "sure" it is right for 77% of written items but 52% of farmers' words. The decision type never decides what a farmer is told; it goes to the planner and the expert.
+
+### Decision type in Amharic
+
+| Model, given Amharic text | Farmer's first three turns (226 interviews) | Summary (1,686 interviews) |
+|---|---|---|
+| Always the commonest type | 27% | 27% |
+| Router 0.2.0, trained on English only | 30% | 35% |
+| **Router 0.3.0, a second model that also learns from Amharic interviews** | **45%** (36 to 54) | **45%** (39 to 50) |
+| Translate with Gemma, then the English router | 45% | 44% (300 interviews) |
+| Local Gemma directly on the Amharic | 47% | 49% (300 interviews) |
+
+- These scores choose settings inside the training folds. The one setting now used scores 46% and 44%.
+- The gain over 0.2.0 is 15 points (5 to 25) on farmers' words and 10 (3 to 17) on summaries. It brings Amharic level with English on the same interviews (46% and 48%).
+- It is still wrong more than half the time, and no confidence cut-off made it reliable. Amharic messages are therefore never marked "sure".
+- Gemma is not clearly better and adds 1 to 6 seconds a message, so it is not used here.
+- Only 226 interviews mark who is speaking in Amharic, so the first column is a small test. The transcripts have not been checked by native speakers.
+- English messages still use the first model, unchanged. The question planner was tested on English text only.
+
+Totals: `amharic_all_interviews.json`, `planner_kept.json`, `planner_all_interviews.json`, `router_all_interviews.json`, `router_gemma.json`, `finetune_router.json`. Code: `experiments/train_all.sh` and the scripts it calls.
+
 ## Safety
 
 Two sets of invented messages, written by separate AI agents that had not seen the rules.
@@ -92,7 +151,7 @@ On invented passages, 6 of 6 answerable questions gave a sound draft from the ri
 
 ## Not measured
 
-- Amharic quality of questions, messages and drafts
+- How good the Amharic questions, messages and drafts are
 - Whether any advice is correct or useful
 - Live HaFAS or DST replies
 - Use by farmers, extension agents or experts
@@ -101,4 +160,4 @@ A blank rating sheet with 30 bench outputs is ready for two agronomists. It hold
 
 ## Reproduce
 
-`experiments/reproduce.sh <data> <private>` runs every step behind these numbers, given the restricted data and the local models. Each step was run on its own; the script as a whole has not been run from start to finish.
+`experiments/reproduce.sh <data> <private>` runs every step behind the 0.2.0 numbers, and `experiments/train_all.sh` the steps for 0.3.0, given the restricted data and the local models. Each step was run on its own; neither script has been run from start to finish.

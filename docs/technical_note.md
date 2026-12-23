@@ -11,7 +11,7 @@ Farmers often describe a problem without the details an adviser needs. A chatbot
 | Source | Size | Used for |
 |---|---|---|
 | Field cases collected by experts | 5,971 cases; 2,012 with Amharic text | Coverage figures |
-| Interviews with usable English text | 605 | Learning which question to ask first |
+| Interviews with usable English text | 1,776, of which 1,085 train the planner | Learning which question to ask next |
 | Written questions and scenario briefs | 439 | Learning decision types |
 | Expert-agreed answers | 3 | Replies shown word for word |
 | Openly licensed guide | 10 passages | Drafts for experts |
@@ -43,7 +43,7 @@ All models run on the project's own server. No model ever sets a fertilizer rate
 
 ## Methods
 
-- **Decision type and first question:** multilingual E5 embeddings with logistic regression.
+- **Decision type and next question:** multilingual E5 embeddings with logistic regression.
 - **Search:** word matching joined with embeddings, with separate English and Amharic indexes.
 - **Drafting:** Gemma 4 31B writes from approved passages only. Each sentence needs an exact quote, and a second model checks it.
 - **Testing:** five fixed folds that keep similar questions together, then one run on the bench with frozen code.
@@ -67,7 +67,7 @@ Farmer, extension agent, expert reviewer, institution manager and admin. Access 
 ## Limits
 
 - **Approved content is the bottleneck.** With 3 agreed answers, almost every conversation ends with an expert.
-- Amharic text is unchecked, and Amharic quality is not measured.
+- No native speaker has checked the Amharic text. In Amharic the decision type is right 45% of the time.
 - HaFAS, DST and the live bot were never called.
 - No expert has rated the advice, and no farmer has used the module.
 

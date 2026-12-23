@@ -1,0 +1,6689 @@
+{
+ "funnel": {
+  "interviews": {
+   "interviews": 1776,
+   "used with speaker names swapped back": 63,
+   "left out: speakers unclear (Gemma and question counts disagree)": 102,
+   "left out: no question in it": 163,
+   "left out: no question about a detail after the farmer spoke": 133,
+   "interviews used": 1378
+  },
+  "questions": {
+   "adviser questions": 15186,
+   "about a detail, asked before the farmer had spoken (no row)": 2072,
+   "about a detail, repeat of an earlier one (training only)": 5749,
+   "about a detail, first time (row)": 2160,
+   "greeting, consent or other": 5029,
+   "about the crop name": 176
+  },
+  "scored interviews where the first question after the farmer spoke repeated an earlier one (next new one scored)": 384
+ },
+ "rows": {
+  "all": 7909,
+  "first time a detail is asked": 2160,
+  "next question after the farmer speaks": 1085,
+  "next question, unflagged interviews": 783,
+  "next question, word-rule labels": 633,
+  "next question, Gemma label on the word-rule rows": 633,
+  "true first detail question": 276,
+  "true first detail question, word-rule labels": 144,
+  "second and third questions after the farmer speaks": 922,
+  "second and third, word-rule labels": 544
+ },
+ "crop in the farmer's words, next-question rows": {
+  "exactly one named": 332,
+  "and it is the case's crop": 294
+ },
+ "next-question rows with another detail asked before the farmer spoke": 809,
+ "rows no method can get right": {
+  "next question after the farmer speaks": {
+   "of": 1085,
+   "detail already answered in the farmer's words (skipped by all)": 5,
+   "detail not in the checklist for the guessed type": 318
+  },
+  "next question, unflagged interviews": {
+   "of": 783,
+   "detail already answered in the farmer's words (skipped by all)": 3,
+   "detail not in the checklist for the guessed type": 225
+  },
+  "next question, word-rule labels": {
+   "of": 633,
+   "detail already answered in the farmer's words (skipped by all)": 5,
+   "detail not in the checklist for the guessed type": 174
+  },
+  "next question, Gemma label on the word-rule rows": {
+   "of": 633,
+   "detail already answered in the farmer's words (skipped by all)": 5,
+   "detail not in the checklist for the guessed type": 174
+  },
+  "true first detail question": {
+   "of": 276,
+   "detail already answered in the farmer's words (skipped by all)": 0,
+   "detail not in the checklist for the guessed type": 63
+  },
+  "true first detail question, word-rule labels": {
+   "of": 144,
+   "detail already answered in the farmer's words (skipped by all)": 0,
+   "detail not in the checklist for the guessed type": 37
+  },
+  "second and third questions after the farmer speaks": {
+   "of": 922,
+   "detail already answered in the farmer's words (skipped by all)": 3,
+   "detail not in the checklist for the guessed type": 325
+  },
+  "second and third, word-rule labels": {
+   "of": 544,
+   "detail already answered in the farmer's words (skipped by all)": 1,
+   "detail not in the checklist for the guessed type": 181
+  }
+ },
+ "word rules against Gemma's label": {
+  "same detail": 0.429,
+  "word rules find nothing": 0.411
+ },
+ "ceiling estimate": {
+  "next question": {
+   "two interviews on one scenario ask the same detail here": {
+    "mean": 0.265,
+    "ci95_t": [
+     0.227,
+     0.303
+    ],
+    "groups": 144,
+    "n": 144
+   },
+   "predicting the commonest such detail of the other interviews on the scenario": {
+    "mean": 0.3,
+    "ci95_t": [
+     0.249,
+     0.35
+    ],
+    "groups": 144,
+    "n": 1083
+   }
+  },
+  "next question, unflagged": {
+   "two interviews on one scenario ask the same detail here": {
+    "mean": 0.3,
+    "ci95_t": [
+     0.254,
+     0.345
+    ],
+    "groups": 135,
+    "n": 135
+   },
+   "predicting the commonest such detail of the other interviews on the scenario": {
+    "mean": 0.342,
+    "ci95_t": [
+     0.286,
+     0.398
+    ],
+    "groups": 135,
+    "n": 774
+   }
+  },
+  "true first detail question": {
+   "two interviews on one scenario ask the same detail here": {
+    "mean": 0.412,
+    "ci95_t": [
+     0.313,
+     0.51
+    ],
+    "groups": 77,
+    "n": 77
+   },
+   "predicting the commonest such detail of the other interviews on the scenario": {
+    "mean": 0.427,
+    "ci95_t": [
+     0.325,
+     0.529
+    ],
+    "groups": 77,
+    "n": 230
+   }
+  }
+ },
+ "settings tried": 760,
+ "picks": {
+  "nested: trained model alone (softmax or per detail)": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "softmax, C=0.05, text=E5 x3; rows: every question, next one counted 4 times; mention weight 0; no checklist",
+     "inner score": 0.378
+    },
+    {
+     "fold": 1,
+     "setting": "one model per detail, C=0.03, text=E5 x3; rows: every question and repeats; mention weight 0; no checklist",
+     "inner score": 0.369
+    },
+    {
+     "fold": 2,
+     "setting": "softmax, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+     "inner score": 0.397
+    },
+    {
+     "fold": 3,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+     "inner score": 0.389
+    },
+    {
+     "fold": 4,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+     "inner score": 0.39
+    }
+   ],
+   "picked on all folds": "softmax, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.398,
+   "config": [
+    "multi",
+    "every question",
+    0.3,
+    3,
+    false,
+    0
+   ]
+  },
+  "nested: trained model plus a mention weight": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.388
+    },
+    {
+     "fold": 1,
+     "setting": "softmax, C=0.05, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.379
+    },
+    {
+     "fold": 2,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.415
+    },
+    {
+     "fold": 3,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 1; no checklist",
+     "inner score": 0.398
+    },
+    {
+     "fold": 4,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0.5; no checklist",
+     "inner score": 0.402
+    }
+   ],
+   "picked on all folds": "softmax, C=0.3, text=E5 x3; rows: every question; mention weight 0.5; no checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.397,
+   "config": [
+    "multi",
+    "every question",
+    0.3,
+    3,
+    false,
+    0.5
+   ]
+  },
+  "nested: pair model with mentioned as a feature": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "pair model, C=0.1, stacked on embedding model; rows: every question; mention weight 0; no checklist",
+     "inner score": 0.376
+    },
+    {
+     "fold": 1,
+     "setting": "pair model, C=0.1, stacked on embedding model; rows: every question, next one counted 4 times; mention weight 0; no checklist",
+     "inner score": 0.376
+    },
+    {
+     "fold": 2,
+     "setting": "pair model, C=0.1, stacked on embedding model; rows: every question; mention weight 0; no checklist",
+     "inner score": 0.384
+    },
+    {
+     "fold": 3,
+     "setting": "pair model, C=0.1, stacked on embedding model; rows: every question, next one counted 4 times; mention weight 0; no checklist",
+     "inner score": 0.385
+    },
+    {
+     "fold": 4,
+     "setting": "pair model, C=0.1, stacked on embedding model; rows: next question; mention weight 0; no checklist",
+     "inner score": 0.395
+    }
+   ],
+   "picked on all folds": "pair model, C=0.1, stacked on embedding model; rows: every question, next one counted 4 times; mention weight 0; no checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.386,
+   "config": [
+    "pair",
+    "every question, next one counted 4 times",
+    0.1,
+    true,
+    false,
+    0
+   ]
+  },
+  "nested: best of all settings (headline)": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.388
+    },
+    {
+     "fold": 1,
+     "setting": "softmax, C=0.05, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.379
+    },
+    {
+     "fold": 2,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.415
+    },
+    {
+     "fold": 3,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 1; no checklist",
+     "inner score": 0.398
+    },
+    {
+     "fold": 4,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0.5; no checklist",
+     "inner score": 0.402
+    }
+   ],
+   "picked on all folds": "softmax, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.398,
+   "config": [
+    "multi",
+    "every question",
+    0.3,
+    3,
+    false,
+    0
+   ]
+  },
+  "nested: best of all settings, with checklist": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "one model per detail, C=0.03, text=E5 x3; rows: every question, next one counted 4 times; mention weight 0.5; with checklist",
+     "inner score": 0.353
+    },
+    {
+     "fold": 1,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question; mention weight 1; with checklist",
+     "inner score": 0.351
+    },
+    {
+     "fold": 2,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; with checklist",
+     "inner score": 0.365
+    },
+    {
+     "fold": 3,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0; with checklist",
+     "inner score": 0.379
+    },
+    {
+     "fold": 4,
+     "setting": "softmax, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0.5; with checklist",
+     "inner score": 0.361
+    }
+   ],
+   "picked on all folds": "softmax, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0.5; with checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.373,
+   "config": [
+    "multi",
+    "unflagged, every question",
+    0.3,
+    3,
+    true,
+    0.5
+   ]
+  },
+  "nested: best of all settings, no checklist": {
+   "picked per held-out fold": [
+    {
+     "fold": 0,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.388
+    },
+    {
+     "fold": 1,
+     "setting": "softmax, C=0.05, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.379
+    },
+    {
+     "fold": 2,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: every question, next one counted 4 times; mention weight 1; no checklist",
+     "inner score": 0.415
+    },
+    {
+     "fold": 3,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 1; no checklist",
+     "inner score": 0.398
+    },
+    {
+     "fold": 4,
+     "setting": "one model per detail, C=0.3, text=E5 x3; rows: unflagged, every question; mention weight 0.5; no checklist",
+     "inner score": 0.402
+    }
+   ],
+   "picked on all folds": "softmax, C=0.3, text=E5 x3; rows: every question; mention weight 0; no checklist",
+   "its out-of-fold score (optimistic, chosen on it)": 0.398,
+   "config": [
+    "multi",
+    "every question",
+    0.3,
+    3,
+    false,
+    0
+   ]
+  }
+ },
+ "results": {
+  "same order every time": {
+   "next question after the farmer speaks": {
+    "mean": 0.288,
+    "ci95_t": [
+     0.247,
+     0.33
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.294,
+    "ci95_t": [
+     0.246,
+     0.343
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.118,
+    "ci95_t": [
+     0.082,
+     0.154
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.233,
+    "ci95_t": [
+     0.186,
+     0.281
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.284,
+    "ci95_t": [
+     0.215,
+     0.352
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.109,
+    "ci95_t": [
+     0.047,
+     0.171
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.364,
+    "ci95_t": [
+     0.314,
+     0.414
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.131,
+    "ci95_t": [
+     0.084,
+     0.179
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.56,
+    "ci95_t": [
+     0.514,
+     0.606
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "simple rule: ask about a mentioned detail": {
+   "next question after the farmer speaks": {
+    "mean": 0.341,
+    "ci95_t": [
+     0.303,
+     0.38
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.329,
+    "ci95_t": [
+     0.287,
+     0.371
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.284,
+    "ci95_t": [
+     0.233,
+     0.335
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.321,
+    "ci95_t": [
+     0.272,
+     0.371
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.338,
+    "ci95_t": [
+     0.272,
+     0.405
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.321,
+    "ci95_t": [
+     0.233,
+     0.408
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.33,
+    "ci95_t": [
+     0.284,
+     0.376
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.276,
+    "ci95_t": [
+     0.222,
+     0.33
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.61,
+    "ci95_t": [
+     0.57,
+     0.649
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "simple rule | tested on scenario text (reference)": {
+   "next question after the farmer speaks": {
+    "mean": 0.375,
+    "ci95_t": [
+     0.334,
+     0.416
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.369,
+    "ci95_t": [
+     0.324,
+     0.414
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.33,
+    "ci95_t": [
+     0.28,
+     0.38
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.393,
+    "ci95_t": [
+     0.339,
+     0.448
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.426,
+    "ci95_t": [
+     0.351,
+     0.501
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.417,
+    "ci95_t": [
+     0.321,
+     0.512
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.343,
+    "ci95_t": [
+     0.295,
+     0.392
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.33,
+    "ci95_t": [
+     0.275,
+     0.385
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.688,
+    "ci95_t": [
+     0.65,
+     0.727
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text": {
+   "next question after the farmer speaks": {
+    "mean": 0.249,
+    "ci95_t": [
+     0.214,
+     0.283
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.244,
+    "ci95_t": [
+     0.207,
+     0.281
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.268,
+    "ci95_t": [
+     0.222,
+     0.314
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.261,
+    "ci95_t": [
+     0.216,
+     0.306
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.271,
+    "ci95_t": [
+     0.208,
+     0.334
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.362,
+    "ci95_t": [
+     0.268,
+     0.455
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.229,
+    "ci95_t": [
+     0.187,
+     0.27
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.257,
+    "ci95_t": [
+     0.204,
+     0.311
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.491,
+    "ci95_t": [
+     0.45,
+     0.532
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.23,
+    "ci95_t": [
+     0.198,
+     0.263
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.24,
+    "ci95_t": [
+     0.204,
+     0.276
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.287,
+    "ci95_t": [
+     0.241,
+     0.333
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.257,
+    "ci95_t": [
+     0.215,
+     0.299
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.275,
+    "ci95_t": [
+     0.21,
+     0.34
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.376,
+    "ci95_t": [
+     0.283,
+     0.47
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.218,
+    "ci95_t": [
+     0.181,
+     0.255
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.272,
+    "ci95_t": [
+     0.22,
+     0.324
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.474,
+    "ci95_t": [
+     0.433,
+     0.515
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference)": {
+   "next question after the farmer speaks": {
+    "mean": 0.326,
+    "ci95_t": [
+     0.287,
+     0.365
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.321,
+    "ci95_t": [
+     0.277,
+     0.365
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.362,
+    "ci95_t": [
+     0.311,
+     0.413
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.374,
+    "ci95_t": [
+     0.319,
+     0.428
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.361,
+    "ci95_t": [
+     0.29,
+     0.431
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.444,
+    "ci95_t": [
+     0.345,
+     0.542
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.26,
+    "ci95_t": [
+     0.217,
+     0.304
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.324,
+    "ci95_t": [
+     0.266,
+     0.381
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.543,
+    "ci95_t": [
+     0.502,
+     0.584
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference) | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.31,
+    "ci95_t": [
+     0.27,
+     0.351
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.322,
+    "ci95_t": [
+     0.275,
+     0.369
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.407,
+    "ci95_t": [
+     0.355,
+     0.458
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.384,
+    "ci95_t": [
+     0.331,
+     0.437
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.369,
+    "ci95_t": [
+     0.296,
+     0.443
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.525,
+    "ci95_t": [
+     0.427,
+     0.623
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.271,
+    "ci95_t": [
+     0.228,
+     0.315
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.371,
+    "ci95_t": [
+     0.313,
+     0.429
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.587,
+    "ci95_t": [
+     0.546,
+     0.627
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words": {
+   "next question after the farmer speaks": {
+    "mean": 0.353,
+    "ci95_t": [
+     0.313,
+     0.393
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.341,
+    "ci95_t": [
+     0.297,
+     0.386
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.241,
+    "ci95_t": [
+     0.196,
+     0.287
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.339,
+    "ci95_t": [
+     0.288,
+     0.391
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.323,
+    "ci95_t": [
+     0.256,
+     0.39
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.2,
+    "ci95_t": [
+     0.124,
+     0.276
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.308,
+    "ci95_t": [
+     0.264,
+     0.352
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.195,
+    "ci95_t": [
+     0.147,
+     0.244
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.57,
+    "ci95_t": [
+     0.529,
+     0.611
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.361,
+    "ci95_t": [
+     0.321,
+     0.401
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.353,
+    "ci95_t": [
+     0.308,
+     0.398
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.222,
+    "ci95_t": [
+     0.177,
+     0.267
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.331,
+    "ci95_t": [
+     0.28,
+     0.383
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.32,
+    "ci95_t": [
+     0.252,
+     0.388
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.181,
+    "ci95_t": [
+     0.107,
+     0.255
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.37,
+    "ci95_t": [
+     0.323,
+     0.417
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.237,
+    "ci95_t": [
+     0.183,
+     0.292
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.643,
+    "ci95_t": [
+     0.601,
+     0.685
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words": {
+   "next question after the farmer speaks": {
+    "mean": 0.314,
+    "ci95_t": [
+     0.273,
+     0.356
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.306,
+    "ci95_t": [
+     0.263,
+     0.35
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.163,
+    "ci95_t": [
+     0.128,
+     0.198
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.274,
+    "ci95_t": [
+     0.224,
+     0.324
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.278,
+    "ci95_t": [
+     0.214,
+     0.342
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.118,
+    "ci95_t": [
+     0.058,
+     0.179
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.312,
+    "ci95_t": [
+     0.267,
+     0.357
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.191,
+    "ci95_t": [
+     0.141,
+     0.24
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.569,
+    "ci95_t": [
+     0.527,
+     0.611
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.319,
+    "ci95_t": [
+     0.278,
+     0.36
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.312,
+    "ci95_t": [
+     0.268,
+     0.356
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.163,
+    "ci95_t": [
+     0.127,
+     0.2
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.26,
+    "ci95_t": [
+     0.212,
+     0.308
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.267,
+    "ci95_t": [
+     0.203,
+     0.331
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.095,
+    "ci95_t": [
+     0.039,
+     0.151
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.369,
+    "ci95_t": [
+     0.321,
+     0.417
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.231,
+    "ci95_t": [
+     0.174,
+     0.288
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.623,
+    "ci95_t": [
+     0.578,
+     0.667
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text": {
+   "next question after the farmer speaks": {
+    "mean": 0.336,
+    "ci95_t": [
+     0.295,
+     0.378
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.322,
+    "ci95_t": [
+     0.277,
+     0.367
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.216,
+    "ci95_t": [
+     0.172,
+     0.259
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.285,
+    "ci95_t": [
+     0.234,
+     0.336
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.311,
+    "ci95_t": [
+     0.245,
+     0.377
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.199,
+    "ci95_t": [
+     0.124,
+     0.274
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.325,
+    "ci95_t": [
+     0.278,
+     0.372
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.205,
+    "ci95_t": [
+     0.152,
+     0.259
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.578,
+    "ci95_t": [
+     0.535,
+     0.62
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.351,
+    "ci95_t": [
+     0.312,
+     0.391
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.339,
+    "ci95_t": [
+     0.295,
+     0.383
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.196,
+    "ci95_t": [
+     0.153,
+     0.24
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.281,
+    "ci95_t": [
+     0.234,
+     0.329
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.32,
+    "ci95_t": [
+     0.252,
+     0.388
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.175,
+    "ci95_t": [
+     0.103,
+     0.247
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.371,
+    "ci95_t": [
+     0.32,
+     0.422
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.244,
+    "ci95_t": [
+     0.187,
+     0.3
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.65,
+    "ci95_t": [
+     0.607,
+     0.692
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference)": {
+   "next question after the farmer speaks": {
+    "mean": 0.384,
+    "ci95_t": [
+     0.341,
+     0.428
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.378,
+    "ci95_t": [
+     0.33,
+     0.426
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.263,
+    "ci95_t": [
+     0.217,
+     0.309
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.369,
+    "ci95_t": [
+     0.315,
+     0.423
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.312,
+     0.461
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.261,
+    "ci95_t": [
+     0.172,
+     0.349
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.338,
+    "ci95_t": [
+     0.292,
+     0.384
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.247,
+    "ci95_t": [
+     0.19,
+     0.303
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.616,
+    "ci95_t": [
+     0.575,
+     0.657
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference) | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.376,
+    "ci95_t": [
+     0.331,
+     0.421
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.38,
+    "ci95_t": [
+     0.33,
+     0.429
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.242,
+    "ci95_t": [
+     0.194,
+     0.29
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.351,
+    "ci95_t": [
+     0.299,
+     0.404
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.365,
+    "ci95_t": [
+     0.291,
+     0.438
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.261,
+    "ci95_t": [
+     0.174,
+     0.349
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.406,
+    "ci95_t": [
+     0.356,
+     0.456
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.296,
+    "ci95_t": [
+     0.235,
+     0.357
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.723,
+    "ci95_t": [
+     0.685,
+     0.76
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text": {
+   "next question after the farmer speaks": {
+    "mean": 0.335,
+    "ci95_t": [
+     0.293,
+     0.377
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.32,
+    "ci95_t": [
+     0.275,
+     0.365
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.187,
+    "ci95_t": [
+     0.149,
+     0.225
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.289,
+    "ci95_t": [
+     0.239,
+     0.34
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.317,
+    "ci95_t": [
+     0.249,
+     0.384
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.185,
+    "ci95_t": [
+     0.109,
+     0.261
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.315,
+    "ci95_t": [
+     0.268,
+     0.362
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.185,
+    "ci95_t": [
+     0.136,
+     0.234
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.573,
+    "ci95_t": [
+     0.53,
+     0.615
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.348,
+    "ci95_t": [
+     0.308,
+     0.389
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.343,
+    "ci95_t": [
+     0.297,
+     0.39
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.169,
+    "ci95_t": [
+     0.13,
+     0.207
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.294,
+    "ci95_t": [
+     0.243,
+     0.344
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.318,
+    "ci95_t": [
+     0.249,
+     0.387
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.141,
+    "ci95_t": [
+     0.073,
+     0.208
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.375,
+    "ci95_t": [
+     0.323,
+     0.426
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.228,
+    "ci95_t": [
+     0.172,
+     0.283
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.655,
+    "ci95_t": [
+     0.612,
+     0.698
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference)": {
+   "next question after the farmer speaks": {
+    "mean": 0.36,
+    "ci95_t": [
+     0.318,
+     0.402
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.355,
+    "ci95_t": [
+     0.307,
+     0.403
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.24,
+    "ci95_t": [
+     0.196,
+     0.284
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.352,
+    "ci95_t": [
+     0.301,
+     0.404
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.365,
+    "ci95_t": [
+     0.294,
+     0.437
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.247,
+    "ci95_t": [
+     0.164,
+     0.33
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.344,
+    "ci95_t": [
+     0.296,
+     0.392
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.259,
+    "ci95_t": [
+     0.203,
+     0.316
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.621,
+    "ci95_t": [
+     0.58,
+     0.661
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference) | no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.366,
+    "ci95_t": [
+     0.323,
+     0.409
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.377,
+    "ci95_t": [
+     0.327,
+     0.426
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.228,
+    "ci95_t": [
+     0.185,
+     0.272
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.355,
+    "ci95_t": [
+     0.302,
+     0.407
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.351,
+    "ci95_t": [
+     0.276,
+     0.425
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.227,
+    "ci95_t": [
+     0.145,
+     0.309
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.404,
+    "ci95_t": [
+     0.354,
+     0.455
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.302,
+    "ci95_t": [
+     0.243,
+     0.361
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.727,
+    "ci95_t": [
+     0.687,
+     0.766
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model alone (softmax or per detail)": {
+   "next question after the farmer speaks": {
+    "mean": 0.375,
+    "ci95_t": [
+     0.334,
+     0.416
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.363,
+    "ci95_t": [
+     0.317,
+     0.409
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.224,
+    "ci95_t": [
+     0.18,
+     0.267
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.339,
+    "ci95_t": [
+     0.288,
+     0.389
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.349,
+    "ci95_t": [
+     0.282,
+     0.417
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.254,
+    "ci95_t": [
+     0.173,
+     0.336
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.393,
+    "ci95_t": [
+     0.347,
+     0.44
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.265,
+    "ci95_t": [
+     0.208,
+     0.322
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.658,
+    "ci95_t": [
+     0.618,
+     0.698
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model plus a mention weight": {
+   "next question after the farmer speaks": {
+    "mean": 0.394,
+    "ci95_t": [
+     0.357,
+     0.431
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.384,
+    "ci95_t": [
+     0.341,
+     0.426
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.306,
+    "ci95_t": [
+     0.259,
+     0.354
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.335,
+     0.436
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.338,
+    "ci95_t": [
+     0.272,
+     0.405
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.302,
+    "ci95_t": [
+     0.216,
+     0.389
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.341,
+     0.432
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.295,
+    "ci95_t": [
+     0.238,
+     0.352
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.68,
+    "ci95_t": [
+     0.642,
+     0.719
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: pair model with mentioned as a feature": {
+   "next question after the farmer speaks": {
+    "mean": 0.383,
+    "ci95_t": [
+     0.343,
+     0.424
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.369,
+    "ci95_t": [
+     0.324,
+     0.415
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.269,
+    "ci95_t": [
+     0.221,
+     0.317
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.359,
+    "ci95_t": [
+     0.308,
+     0.41
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.352,
+    "ci95_t": [
+     0.284,
+     0.419
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.287,
+    "ci95_t": [
+     0.199,
+     0.376
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.377,
+    "ci95_t": [
+     0.331,
+     0.423
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.255,
+    "ci95_t": [
+     0.199,
+     0.31
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.654,
+    "ci95_t": [
+     0.612,
+     0.697
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings (headline)": {
+   "next question after the farmer speaks": {
+    "mean": 0.394,
+    "ci95_t": [
+     0.357,
+     0.431
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.384,
+    "ci95_t": [
+     0.341,
+     0.426
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.306,
+    "ci95_t": [
+     0.259,
+     0.354
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.335,
+     0.436
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.338,
+    "ci95_t": [
+     0.272,
+     0.405
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.302,
+    "ci95_t": [
+     0.216,
+     0.389
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.341,
+     0.432
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.295,
+    "ci95_t": [
+     0.238,
+     0.352
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.68,
+    "ci95_t": [
+     0.642,
+     0.719
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, with checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.366,
+    "ci95_t": [
+     0.325,
+     0.406
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.347,
+    "ci95_t": [
+     0.303,
+     0.391
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.284,
+    "ci95_t": [
+     0.237,
+     0.331
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.345,
+    "ci95_t": [
+     0.295,
+     0.396
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.354,
+    "ci95_t": [
+     0.286,
+     0.421
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.323,
+    "ci95_t": [
+     0.233,
+     0.412
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.326,
+    "ci95_t": [
+     0.281,
+     0.37
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.231,
+    "ci95_t": [
+     0.179,
+     0.284
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.58,
+    "ci95_t": [
+     0.541,
+     0.619
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, no checklist": {
+   "next question after the farmer speaks": {
+    "mean": 0.394,
+    "ci95_t": [
+     0.357,
+     0.431
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.384,
+    "ci95_t": [
+     0.341,
+     0.426
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.306,
+    "ci95_t": [
+     0.259,
+     0.354
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.335,
+     0.436
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.338,
+    "ci95_t": [
+     0.272,
+     0.405
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.302,
+    "ci95_t": [
+     0.216,
+     0.389
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.386,
+    "ci95_t": [
+     0.341,
+     0.432
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.295,
+    "ci95_t": [
+     0.238,
+     0.352
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.68,
+    "ci95_t": [
+     0.642,
+     0.719
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  }
+ },
+ "differences": {
+  "same order every time minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.04,
+    "ci95_t": [
+     -0.016,
+     0.095
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.05,
+    "ci95_t": [
+     -0.012,
+     0.112
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.15,
+    "ci95_t": [
+     -0.203,
+     -0.097
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.027,
+    "ci95_t": [
+     -0.091,
+     0.036
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.089,
+     0.115
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.252,
+    "ci95_t": [
+     -0.36,
+     -0.144
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.135,
+    "ci95_t": [
+     0.068,
+     0.202
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.126,
+    "ci95_t": [
+     -0.193,
+     -0.059
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.069,
+    "ci95_t": [
+     0.014,
+     0.124
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "same order every time minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.053,
+    "ci95_t": [
+     -0.093,
+     -0.013
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.034,
+    "ci95_t": [
+     -0.08,
+     0.011
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.167,
+    "ci95_t": [
+     -0.212,
+     -0.121
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.088,
+    "ci95_t": [
+     -0.133,
+     -0.042
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.055,
+    "ci95_t": [
+     -0.127,
+     0.018
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.211,
+    "ci95_t": [
+     -0.29,
+     -0.133
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.034,
+    "ci95_t": [
+     -0.015,
+     0.083
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.145,
+    "ci95_t": [
+     -0.194,
+     -0.095
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.05,
+    "ci95_t": [
+     -0.089,
+     -0.011
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "simple rule: ask about a mentioned detail minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.093,
+    "ci95_t": [
+     0.051,
+     0.134
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.085,
+    "ci95_t": [
+     0.041,
+     0.129
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.016,
+    "ci95_t": [
+     -0.031,
+     0.064
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.06,
+    "ci95_t": [
+     0.004,
+     0.116
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.068,
+    "ci95_t": [
+     -0.007,
+     0.143
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.041,
+    "ci95_t": [
+     -0.141,
+     0.059
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.101,
+    "ci95_t": [
+     0.045,
+     0.157
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.042,
+     0.079
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.119,
+    "ci95_t": [
+     0.073,
+     0.165
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "simple rule | tested on scenario text (reference) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.126,
+    "ci95_t": [
+     0.082,
+     0.171
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.079,
+     0.171
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.062,
+    "ci95_t": [
+     0.006,
+     0.118
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.133,
+    "ci95_t": [
+     0.069,
+     0.196
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.155,
+    "ci95_t": [
+     0.076,
+     0.235
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.055,
+    "ci95_t": [
+     -0.069,
+     0.179
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.114,
+    "ci95_t": [
+     0.053,
+     0.176
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.073,
+    "ci95_t": [
+     0.002,
+     0.143
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.197,
+    "ci95_t": [
+     0.149,
+     0.246
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "simple rule | tested on scenario text (reference) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.034,
+    "ci95_t": [
+     0.001,
+     0.067
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.04,
+    "ci95_t": [
+     0.004,
+     0.076
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.046,
+    "ci95_t": [
+     0.001,
+     0.091
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.072,
+    "ci95_t": [
+     0.024,
+     0.121
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.088,
+    "ci95_t": [
+     0.012,
+     0.163
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.096,
+    "ci95_t": [
+     0.003,
+     0.189
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.023,
+     0.05
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.054,
+    "ci95_t": [
+     0.009,
+     0.099
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.046,
+     0.112
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.093,
+    "ci95_t": [
+     -0.134,
+     -0.051
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.085,
+    "ci95_t": [
+     -0.129,
+     -0.041
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.016,
+    "ci95_t": [
+     -0.064,
+     0.031
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.06,
+    "ci95_t": [
+     -0.116,
+     -0.004
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.068,
+    "ci95_t": [
+     -0.143,
+     0.007
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.041,
+    "ci95_t": [
+     -0.059,
+     0.141
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.101,
+    "ci95_t": [
+     -0.157,
+     -0.045
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.019,
+    "ci95_t": [
+     -0.079,
+     0.042
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.119,
+    "ci95_t": [
+     -0.165,
+     -0.073
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.044,
+     0.007
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.004,
+    "ci95_t": [
+     -0.03,
+     0.022
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.008,
+     0.046
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.004,
+    "ci95_t": [
+     -0.039,
+     0.031
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.004,
+    "ci95_t": [
+     -0.021,
+     0.03
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.015,
+    "ci95_t": [
+     -0.03,
+     0.06
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.011,
+    "ci95_t": [
+     -0.052,
+     0.03
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.015,
+    "ci95_t": [
+     -0.03,
+     0.06
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.017,
+    "ci95_t": [
+     -0.052,
+     0.019
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.111,
+    "ci95_t": [
+     -0.148,
+     -0.074
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.089,
+    "ci95_t": [
+     -0.128,
+     -0.05
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.003,
+    "ci95_t": [
+     -0.045,
+     0.051
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.064,
+    "ci95_t": [
+     -0.115,
+     -0.014
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.063,
+    "ci95_t": [
+     -0.138,
+     0.011
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.056,
+    "ci95_t": [
+     -0.046,
+     0.157
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.112,
+    "ci95_t": [
+     -0.166,
+     -0.059
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.004,
+    "ci95_t": [
+     -0.065,
+     0.057
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.136,
+    "ci95_t": [
+     -0.18,
+     -0.091
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.077,
+    "ci95_t": [
+     0.048,
+     0.106
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.077,
+    "ci95_t": [
+     0.043,
+     0.111
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.094,
+    "ci95_t": [
+     0.053,
+     0.134
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.113,
+    "ci95_t": [
+     0.068,
+     0.158
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.09,
+    "ci95_t": [
+     0.032,
+     0.148
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.082,
+    "ci95_t": [
+     0.007,
+     0.157
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.032,
+    "ci95_t": [
+     -0.0,
+     0.063
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.066,
+    "ci95_t": [
+     0.028,
+     0.105
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.052,
+    "ci95_t": [
+     0.024,
+     0.08
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.015,
+    "ci95_t": [
+     -0.063,
+     0.032
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.008,
+    "ci95_t": [
+     -0.059,
+     0.043
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.077,
+    "ci95_t": [
+     0.019,
+     0.136
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.052,
+    "ci95_t": [
+     -0.014,
+     0.119
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.022,
+    "ci95_t": [
+     -0.066,
+     0.11
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.123,
+    "ci95_t": [
+     0.011,
+     0.235
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.07,
+    "ci95_t": [
+     -0.129,
+     -0.01
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.048,
+    "ci95_t": [
+     -0.019,
+     0.114
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.067,
+    "ci95_t": [
+     -0.116,
+     -0.018
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference) | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.062,
+    "ci95_t": [
+     0.019,
+     0.105
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.078,
+    "ci95_t": [
+     0.029,
+     0.126
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.139,
+    "ci95_t": [
+     0.084,
+     0.194
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.123,
+    "ci95_t": [
+     0.063,
+     0.183
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.098,
+    "ci95_t": [
+     0.027,
+     0.17
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.163,
+    "ci95_t": [
+     0.056,
+     0.27
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.042,
+    "ci95_t": [
+     -0.01,
+     0.094
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.114,
+    "ci95_t": [
+     0.052,
+     0.176
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.096,
+    "ci95_t": [
+     0.053,
+     0.138
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current planner: 605 interviews, first question, scenario text | tested on scenario text (reference) | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.031,
+    "ci95_t": [
+     -0.076,
+     0.015
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.007,
+    "ci95_t": [
+     -0.056,
+     0.042
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.123,
+    "ci95_t": [
+     0.065,
+     0.18
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.063,
+    "ci95_t": [
+     -0.001,
+     0.126
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.031,
+    "ci95_t": [
+     -0.059,
+     0.121
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.204,
+    "ci95_t": [
+     0.093,
+     0.316
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.059,
+    "ci95_t": [
+     -0.118,
+     0.0
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.095,
+    "ci95_t": [
+     0.024,
+     0.167
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.023,
+    "ci95_t": [
+     -0.069,
+     0.022
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.104,
+    "ci95_t": [
+     0.062,
+     0.146
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.097,
+    "ci95_t": [
+     0.047,
+     0.148
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.027,
+    "ci95_t": [
+     -0.077,
+     0.024
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.02,
+     0.137
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.052,
+    "ci95_t": [
+     -0.036,
+     0.139
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.162,
+    "ci95_t": [
+     -0.267,
+     -0.057
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.026,
+     0.133
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.062,
+    "ci95_t": [
+     -0.119,
+     -0.006
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.045,
+     0.113
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.011,
+    "ci95_t": [
+     -0.032,
+     0.054
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.039,
+     0.064
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.043,
+    "ci95_t": [
+     -0.096,
+     0.01
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.018,
+    "ci95_t": [
+     -0.041,
+     0.077
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.016,
+    "ci95_t": [
+     -0.086,
+     0.054
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.121,
+    "ci95_t": [
+     -0.206,
+     -0.035
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.022,
+    "ci95_t": [
+     -0.07,
+     0.026
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.081,
+    "ci95_t": [
+     -0.139,
+     -0.022
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.04,
+    "ci95_t": [
+     -0.082,
+     0.002
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.112,
+    "ci95_t": [
+     0.065,
+     0.16
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.109,
+    "ci95_t": [
+     0.056,
+     0.162
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.046,
+    "ci95_t": [
+     -0.1,
+     0.008
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.071,
+    "ci95_t": [
+     0.008,
+     0.133
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.049,
+    "ci95_t": [
+     -0.043,
+     0.142
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.181,
+    "ci95_t": [
+     -0.284,
+     -0.078
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.141,
+    "ci95_t": [
+     0.079,
+     0.203
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.02,
+    "ci95_t": [
+     -0.09,
+     0.05
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.152,
+    "ci95_t": [
+     0.106,
+     0.198
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on farmer's words | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.02,
+    "ci95_t": [
+     -0.021,
+     0.06
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.024,
+    "ci95_t": [
+     -0.026,
+     0.074
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.062,
+    "ci95_t": [
+     -0.115,
+     -0.01
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.01,
+    "ci95_t": [
+     -0.047,
+     0.067
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.092,
+     0.056
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.139,
+    "ci95_t": [
+     -0.221,
+     -0.058
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.04,
+    "ci95_t": [
+     -0.002,
+     0.082
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.038,
+    "ci95_t": [
+     -0.096,
+     0.019
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.033,
+    "ci95_t": [
+     0.001,
+     0.066
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.066,
+    "ci95_t": [
+     0.02,
+     0.111
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.062,
+    "ci95_t": [
+     0.01,
+     0.114
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.104,
+    "ci95_t": [
+     -0.156,
+     -0.053
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.046,
+     0.072
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.008,
+    "ci95_t": [
+     -0.078,
+     0.093
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.244,
+    "ci95_t": [
+     -0.339,
+     -0.148
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.083,
+    "ci95_t": [
+     0.03,
+     0.137
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.067,
+    "ci95_t": [
+     -0.121,
+     -0.012
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.078,
+    "ci95_t": [
+     0.045,
+     0.112
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.027,
+    "ci95_t": [
+     -0.069,
+     0.015
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.022,
+    "ci95_t": [
+     -0.07,
+     0.025
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.121,
+    "ci95_t": [
+     -0.173,
+     -0.068
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.047,
+    "ci95_t": [
+     -0.105,
+     0.011
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.06,
+    "ci95_t": [
+     -0.133,
+     0.013
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.202,
+    "ci95_t": [
+     -0.285,
+     -0.119
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.068,
+     0.032
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.085,
+    "ci95_t": [
+     -0.144,
+     -0.026
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.041,
+    "ci95_t": [
+     -0.083,
+     0.002
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.07,
+    "ci95_t": [
+     0.02,
+     0.121
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.068,
+    "ci95_t": [
+     0.013,
+     0.123
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.105,
+    "ci95_t": [
+     -0.156,
+     -0.054
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.001,
+    "ci95_t": [
+     -0.064,
+     0.062
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.004,
+    "ci95_t": [
+     -0.09,
+     0.083
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.267,
+    "ci95_t": [
+     -0.361,
+     -0.172
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.14,
+    "ci95_t": [
+     0.078,
+     0.202
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.027,
+    "ci95_t": [
+     -0.096,
+     0.042
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.132,
+    "ci95_t": [
+     0.081,
+     0.183
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on farmer's words | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.022,
+    "ci95_t": [
+     -0.063,
+     0.019
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.017,
+    "ci95_t": [
+     -0.067,
+     0.034
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.121,
+    "ci95_t": [
+     -0.172,
+     -0.07
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.061,
+    "ci95_t": [
+     -0.119,
+     -0.003
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.071,
+    "ci95_t": [
+     -0.15,
+     0.008
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.226,
+    "ci95_t": [
+     -0.31,
+     -0.141
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.039,
+    "ci95_t": [
+     -0.008,
+     0.086
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.045,
+    "ci95_t": [
+     -0.105,
+     0.015
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.023,
+     0.049
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.088,
+    "ci95_t": [
+     0.043,
+     0.132
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.078,
+    "ci95_t": [
+     0.027,
+     0.129
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.052,
+    "ci95_t": [
+     -0.103,
+     -0.002
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.024,
+    "ci95_t": [
+     -0.036,
+     0.084
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.04,
+    "ci95_t": [
+     -0.049,
+     0.129
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.163,
+    "ci95_t": [
+     -0.258,
+     -0.068
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.096,
+    "ci95_t": [
+     0.041,
+     0.15
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.052,
+    "ci95_t": [
+     -0.109,
+     0.005
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.087,
+    "ci95_t": [
+     0.053,
+     0.12
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.005,
+    "ci95_t": [
+     -0.045,
+     0.035
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.007,
+    "ci95_t": [
+     -0.054,
+     0.04
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.069,
+    "ci95_t": [
+     -0.115,
+     -0.022
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.036,
+    "ci95_t": [
+     -0.092,
+     0.019
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.028,
+    "ci95_t": [
+     -0.101,
+     0.046
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.121,
+    "ci95_t": [
+     -0.2,
+     -0.043
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.005,
+    "ci95_t": [
+     -0.055,
+     0.045
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.071,
+    "ci95_t": [
+     -0.128,
+     -0.013
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.032,
+    "ci95_t": [
+     -0.075,
+     0.011
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.103,
+    "ci95_t": [
+     0.054,
+     0.151
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.095,
+    "ci95_t": [
+     0.043,
+     0.147
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.072,
+    "ci95_t": [
+     -0.126,
+     -0.017
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.021,
+    "ci95_t": [
+     -0.041,
+     0.082
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.049,
+    "ci95_t": [
+     -0.043,
+     0.142
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.187,
+    "ci95_t": [
+     -0.283,
+     -0.09
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.142,
+    "ci95_t": [
+     0.078,
+     0.206
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.014,
+    "ci95_t": [
+     -0.08,
+     0.053
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.159,
+    "ci95_t": [
+     0.113,
+     0.205
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.01,
+    "ci95_t": [
+     -0.026,
+     0.046
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.01,
+    "ci95_t": [
+     -0.034,
+     0.054
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.088,
+    "ci95_t": [
+     -0.135,
+     -0.041
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.04,
+    "ci95_t": [
+     -0.088,
+     0.009
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.096,
+     0.059
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.146,
+    "ci95_t": [
+     -0.226,
+     -0.065
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.041,
+    "ci95_t": [
+     -0.004,
+     0.085
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.032,
+    "ci95_t": [
+     -0.088,
+     0.024
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.04,
+    "ci95_t": [
+     0.011,
+     0.069
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.136,
+    "ci95_t": [
+     0.092,
+     0.179
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.134,
+    "ci95_t": [
+     0.084,
+     0.183
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.005,
+    "ci95_t": [
+     -0.06,
+     0.05
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.108,
+    "ci95_t": [
+     0.047,
+     0.169
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.116,
+    "ci95_t": [
+     0.028,
+     0.203
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.101,
+    "ci95_t": [
+     -0.215,
+     0.013
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.109,
+    "ci95_t": [
+     0.058,
+     0.161
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.011,
+    "ci95_t": [
+     -0.073,
+     0.052
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.09,
+     0.16
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.043,
+    "ci95_t": [
+     -0.0,
+     0.086
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.049,
+    "ci95_t": [
+     -0.003,
+     0.1
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.021,
+    "ci95_t": [
+     -0.079,
+     0.037
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.048,
+    "ci95_t": [
+     -0.017,
+     0.112
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.048,
+    "ci95_t": [
+     -0.038,
+     0.134
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.06,
+    "ci95_t": [
+     -0.166,
+     0.046
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.008,
+    "ci95_t": [
+     -0.044,
+     0.061
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.029,
+    "ci95_t": [
+     -0.096,
+     0.037
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.006,
+    "ci95_t": [
+     -0.041,
+     0.053
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference) | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.127,
+    "ci95_t": [
+     0.078,
+     0.176
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.136,
+    "ci95_t": [
+     0.082,
+     0.189
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.026,
+    "ci95_t": [
+     -0.086,
+     0.035
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.091,
+    "ci95_t": [
+     0.027,
+     0.154
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.094,
+    "ci95_t": [
+     0.003,
+     0.185
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.1,
+    "ci95_t": [
+     -0.22,
+     0.02
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.177,
+    "ci95_t": [
+     0.117,
+     0.238
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.039,
+    "ci95_t": [
+     -0.032,
+     0.11
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.232,
+    "ci95_t": [
+     0.187,
+     0.276
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, next question, trained on scenario text | tested on scenario text (reference) | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.035,
+    "ci95_t": [
+     -0.011,
+     0.08
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.051,
+    "ci95_t": [
+     0.0,
+     0.102
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.042,
+    "ci95_t": [
+     -0.1,
+     0.016
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.03,
+    "ci95_t": [
+     -0.03,
+     0.09
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.026,
+    "ci95_t": [
+     -0.064,
+     0.116
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.059,
+    "ci95_t": [
+     -0.167,
+     0.049
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.076,
+    "ci95_t": [
+     0.029,
+     0.123
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.02,
+    "ci95_t": [
+     -0.047,
+     0.087
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.113,
+    "ci95_t": [
+     0.078,
+     0.148
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.086,
+    "ci95_t": [
+     0.041,
+     0.131
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.076,
+    "ci95_t": [
+     0.026,
+     0.126
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.081,
+    "ci95_t": [
+     -0.131,
+     -0.031
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.029,
+    "ci95_t": [
+     -0.029,
+     0.086
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.046,
+    "ci95_t": [
+     -0.043,
+     0.135
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.177,
+    "ci95_t": [
+     -0.262,
+     -0.091
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.086,
+    "ci95_t": [
+     0.031,
+     0.142
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.072,
+    "ci95_t": [
+     -0.129,
+     -0.015
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.082,
+    "ci95_t": [
+     0.048,
+     0.116
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": -0.006,
+    "ci95_t": [
+     -0.048,
+     0.035
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": -0.009,
+    "ci95_t": [
+     -0.056,
+     0.038
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.097,
+    "ci95_t": [
+     -0.145,
+     -0.049
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.032,
+    "ci95_t": [
+     -0.087,
+     0.023
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.022,
+    "ci95_t": [
+     -0.095,
+     0.052
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.136,
+    "ci95_t": [
+     -0.216,
+     -0.055
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.015,
+    "ci95_t": [
+     -0.065,
+     0.035
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.091,
+    "ci95_t": [
+     -0.148,
+     -0.034
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.037,
+    "ci95_t": [
+     -0.08,
+     0.006
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.1,
+    "ci95_t": [
+     0.049,
+     0.15
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.099,
+    "ci95_t": [
+     0.042,
+     0.156
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.099,
+    "ci95_t": [
+     -0.153,
+     -0.046
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.033,
+    "ci95_t": [
+     -0.03,
+     0.096
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.047,
+    "ci95_t": [
+     -0.047,
+     0.142
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.221,
+    "ci95_t": [
+     -0.319,
+     -0.123
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.146,
+    "ci95_t": [
+     0.08,
+     0.211
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.03,
+    "ci95_t": [
+     -0.1,
+     0.041
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.164,
+    "ci95_t": [
+     0.116,
+     0.212
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.007,
+    "ci95_t": [
+     -0.03,
+     0.044
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.014,
+    "ci95_t": [
+     -0.029,
+     0.057
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.116,
+    "ci95_t": [
+     -0.159,
+     -0.072
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": -0.027,
+    "ci95_t": [
+     -0.075,
+     0.02
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": -0.02,
+    "ci95_t": [
+     -0.095,
+     0.055
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.18,
+    "ci95_t": [
+     -0.252,
+     -0.108
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.045,
+    "ci95_t": [
+     0.0,
+     0.089
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.048,
+    "ci95_t": [
+     -0.102,
+     0.006
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.045,
+    "ci95_t": [
+     0.015,
+     0.076
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.111,
+    "ci95_t": [
+     0.067,
+     0.156
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.111,
+    "ci95_t": [
+     0.057,
+     0.164
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.028,
+    "ci95_t": [
+     -0.081,
+     0.026
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.092,
+    "ci95_t": [
+     0.031,
+     0.152
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.095,
+    "ci95_t": [
+     0.005,
+     0.184
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.114,
+    "ci95_t": [
+     -0.219,
+     -0.01
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.115,
+    "ci95_t": [
+     0.066,
+     0.164
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.002,
+    "ci95_t": [
+     -0.053,
+     0.056
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.13,
+    "ci95_t": [
+     0.096,
+     0.164
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.029,
+     0.067
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.026,
+    "ci95_t": [
+     -0.029,
+     0.081
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.044,
+    "ci95_t": [
+     -0.1,
+     0.012
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.031,
+    "ci95_t": [
+     -0.032,
+     0.095
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.027,
+    "ci95_t": [
+     -0.056,
+     0.11
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.073,
+    "ci95_t": [
+     -0.179,
+     0.032
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.014,
+    "ci95_t": [
+     -0.039,
+     0.067
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.017,
+    "ci95_t": [
+     -0.077,
+     0.044
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.011,
+    "ci95_t": [
+     -0.036,
+     0.058
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference) | no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.118,
+    "ci95_t": [
+     0.069,
+     0.166
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.133,
+    "ci95_t": [
+     0.075,
+     0.19
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.04,
+    "ci95_t": [
+     -0.097,
+     0.018
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.094,
+    "ci95_t": [
+     0.029,
+     0.159
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.08,
+    "ci95_t": [
+     -0.02,
+     0.18
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.135,
+    "ci95_t": [
+     -0.253,
+     -0.017
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.175,
+    "ci95_t": [
+     0.116,
+     0.234
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.045,
+    "ci95_t": [
+     -0.02,
+     0.11
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.236,
+    "ci95_t": [
+     0.188,
+     0.283
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "current design, all interviews, every question, trained on scenario text | tested on scenario text (reference) | no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.025,
+    "ci95_t": [
+     -0.02,
+     0.07
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.048,
+    "ci95_t": [
+     -0.003,
+     0.099
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.056,
+    "ci95_t": [
+     -0.11,
+     -0.002
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.034,
+    "ci95_t": [
+     -0.024,
+     0.091
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.012,
+    "ci95_t": [
+     -0.074,
+     0.098
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.094,
+    "ci95_t": [
+     -0.199,
+     0.011
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.074,
+    "ci95_t": [
+     0.028,
+     0.121
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.027,
+    "ci95_t": [
+     -0.031,
+     0.084
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.117,
+    "ci95_t": [
+     0.078,
+     0.156
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model alone (softmax or per detail) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.126,
+    "ci95_t": [
+     0.079,
+     0.173
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.119,
+    "ci95_t": [
+     0.066,
+     0.171
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.044,
+    "ci95_t": [
+     -0.089,
+     0.0
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.078,
+    "ci95_t": [
+     0.021,
+     0.135
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.079,
+    "ci95_t": [
+     -0.003,
+     0.16
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.107,
+    "ci95_t": [
+     -0.197,
+     -0.018
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.165,
+    "ci95_t": [
+     0.107,
+     0.223
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.007,
+    "ci95_t": [
+     -0.065,
+     0.08
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.167,
+    "ci95_t": [
+     0.118,
+     0.216
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model alone (softmax or per detail) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.033,
+    "ci95_t": [
+     -0.001,
+     0.067
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.034,
+    "ci95_t": [
+     -0.007,
+     0.075
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.06,
+    "ci95_t": [
+     -0.101,
+     -0.02
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.018,
+    "ci95_t": [
+     -0.028,
+     0.063
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.011,
+    "ci95_t": [
+     -0.043,
+     0.065
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.066,
+    "ci95_t": [
+     -0.126,
+     -0.007
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.064,
+    "ci95_t": [
+     0.019,
+     0.108
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.011,
+    "ci95_t": [
+     -0.065,
+     0.043
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.048,
+    "ci95_t": [
+     0.018,
+     0.079
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model plus a mention weight minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.145,
+    "ci95_t": [
+     0.105,
+     0.185
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.14,
+    "ci95_t": [
+     0.095,
+     0.184
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.038,
+    "ci95_t": [
+     -0.003,
+     0.08
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.076,
+     0.173
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.068,
+    "ci95_t": [
+     -0.0,
+     0.136
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.059,
+    "ci95_t": [
+     -0.145,
+     0.027
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.158,
+    "ci95_t": [
+     0.101,
+     0.214
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.037,
+    "ci95_t": [
+     -0.025,
+     0.1
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.189,
+    "ci95_t": [
+     0.144,
+     0.235
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: trained model plus a mention weight minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.053,
+    "ci95_t": [
+     0.021,
+     0.084
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.055,
+    "ci95_t": [
+     0.017,
+     0.093
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.022,
+    "ci95_t": [
+     -0.018,
+     0.062
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.064,
+    "ci95_t": [
+     0.016,
+     0.112
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.0,
+    "ci95_t": [
+     -0.057,
+     0.058
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.086,
+     0.05
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.056,
+    "ci95_t": [
+     0.022,
+     0.091
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.027,
+     0.065
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.07,
+    "ci95_t": [
+     0.042,
+     0.099
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: pair model with mentioned as a feature minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.135,
+    "ci95_t": [
+     0.09,
+     0.18
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.075,
+     0.175
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.001,
+    "ci95_t": [
+     -0.05,
+     0.051
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.098,
+    "ci95_t": [
+     0.041,
+     0.155
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.081,
+    "ci95_t": [
+     0.002,
+     0.159
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.074,
+    "ci95_t": [
+     -0.172,
+     0.023
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.148,
+    "ci95_t": [
+     0.088,
+     0.208
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.003,
+    "ci95_t": [
+     -0.067,
+     0.062
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.163,
+    "ci95_t": [
+     0.116,
+     0.211
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: pair model with mentioned as a feature minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.042,
+    "ci95_t": [
+     0.009,
+     0.075
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.04,
+    "ci95_t": [
+     -0.0,
+     0.081
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.015,
+    "ci95_t": [
+     -0.059,
+     0.028
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.038,
+    "ci95_t": [
+     -0.009,
+     0.084
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.013,
+    "ci95_t": [
+     -0.039,
+     0.065
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.033,
+    "ci95_t": [
+     -0.095,
+     0.028
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.047,
+    "ci95_t": [
+     0.002,
+     0.092
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.021,
+    "ci95_t": [
+     -0.075,
+     0.032
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.045,
+    "ci95_t": [
+     0.021,
+     0.069
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings (headline) minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.145,
+    "ci95_t": [
+     0.105,
+     0.185
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.14,
+    "ci95_t": [
+     0.095,
+     0.184
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.038,
+    "ci95_t": [
+     -0.003,
+     0.08
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.076,
+     0.173
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.068,
+    "ci95_t": [
+     -0.0,
+     0.136
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.059,
+    "ci95_t": [
+     -0.145,
+     0.027
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.158,
+    "ci95_t": [
+     0.101,
+     0.214
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.037,
+    "ci95_t": [
+     -0.025,
+     0.1
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.189,
+    "ci95_t": [
+     0.144,
+     0.235
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings (headline) minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.053,
+    "ci95_t": [
+     0.021,
+     0.084
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.055,
+    "ci95_t": [
+     0.017,
+     0.093
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.022,
+    "ci95_t": [
+     -0.018,
+     0.062
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.064,
+    "ci95_t": [
+     0.016,
+     0.112
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.0,
+    "ci95_t": [
+     -0.057,
+     0.058
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.086,
+     0.05
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.056,
+    "ci95_t": [
+     0.022,
+     0.091
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.027,
+     0.065
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.07,
+    "ci95_t": [
+     0.042,
+     0.099
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, with checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.117,
+    "ci95_t": [
+     0.079,
+     0.155
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.103,
+    "ci95_t": [
+     0.058,
+     0.148
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.016,
+    "ci95_t": [
+     -0.028,
+     0.06
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.085,
+    "ci95_t": [
+     0.036,
+     0.133
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.083,
+    "ci95_t": [
+     0.012,
+     0.153
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.039,
+    "ci95_t": [
+     -0.128,
+     0.05
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.097,
+    "ci95_t": [
+     0.047,
+     0.147
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.026,
+    "ci95_t": [
+     -0.079,
+     0.027
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.089,
+    "ci95_t": [
+     0.056,
+     0.122
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, with checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.024,
+    "ci95_t": [
+     -0.015,
+     0.064
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.018,
+    "ci95_t": [
+     -0.026,
+     0.063
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": -0.0,
+    "ci95_t": [
+     -0.046,
+     0.045
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.024,
+    "ci95_t": [
+     -0.027,
+     0.075
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.015,
+    "ci95_t": [
+     -0.042,
+     0.073
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": 0.002,
+    "ci95_t": [
+     -0.067,
+     0.071
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": -0.004,
+    "ci95_t": [
+     -0.055,
+     0.046
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": -0.045,
+    "ci95_t": [
+     -0.105,
+     0.016
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": -0.03,
+    "ci95_t": [
+     -0.073,
+     0.014
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, no checklist minus current planner": {
+   "next question after the farmer speaks": {
+    "mean": 0.145,
+    "ci95_t": [
+     0.105,
+     0.185
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.14,
+    "ci95_t": [
+     0.095,
+     0.184
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.038,
+    "ci95_t": [
+     -0.003,
+     0.08
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.125,
+    "ci95_t": [
+     0.076,
+     0.173
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.068,
+    "ci95_t": [
+     -0.0,
+     0.136
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.059,
+    "ci95_t": [
+     -0.145,
+     0.027
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.158,
+    "ci95_t": [
+     0.101,
+     0.214
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.037,
+    "ci95_t": [
+     -0.025,
+     0.1
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.189,
+    "ci95_t": [
+     0.144,
+     0.235
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "nested: best of all settings, no checklist minus simple rule": {
+   "next question after the farmer speaks": {
+    "mean": 0.053,
+    "ci95_t": [
+     0.021,
+     0.084
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "next question, unflagged interviews": {
+    "mean": 0.055,
+    "ci95_t": [
+     0.017,
+     0.093
+    ],
+    "groups": 144,
+    "n": 783
+   },
+   "next question, word-rule labels": {
+    "mean": 0.022,
+    "ci95_t": [
+     -0.018,
+     0.062
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "next question, Gemma label on the word-rule rows": {
+    "mean": 0.064,
+    "ci95_t": [
+     0.016,
+     0.112
+    ],
+    "groups": 141,
+    "n": 633
+   },
+   "true first detail question": {
+    "mean": 0.0,
+    "ci95_t": [
+     -0.057,
+     0.058
+    ],
+    "groups": 123,
+    "n": 276
+   },
+   "true first detail question, word-rule labels": {
+    "mean": -0.018,
+    "ci95_t": [
+     -0.086,
+     0.05
+    ],
+    "groups": 90,
+    "n": 144
+   },
+   "second and third questions after the farmer speaks": {
+    "mean": 0.056,
+    "ci95_t": [
+     0.022,
+     0.091
+    ],
+    "groups": 139,
+    "n": 922
+   },
+   "second and third, word-rule labels": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.027,
+     0.065
+    ],
+    "groups": 124,
+    "n": 544
+   },
+   "top 3, next question": {
+    "mean": 0.07,
+    "ci95_t": [
+     0.042,
+     0.099
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  }
+ },
+ "next question, parts": {
+  "the farmer had mentioned a detail": {
+   "nested: best of all settings (headline)": {
+    "mean": 0.413,
+    "ci95_t": [
+     0.37,
+     0.456
+    ],
+    "groups": 145,
+    "n": 889
+   },
+   "simple rule: ask about a mentioned detail": {
+    "mean": 0.344,
+    "ci95_t": [
+     0.3,
+     0.387
+    ],
+    "groups": 145,
+    "n": 889
+   },
+   "current planner: 605 interviews, first question, scenario text": {
+    "mean": 0.286,
+    "ci95_t": [
+     0.243,
+     0.329
+    ],
+    "groups": 145,
+    "n": 889
+   },
+   "headline minus simple rule": {
+    "mean": 0.07,
+    "ci95_t": [
+     0.035,
+     0.105
+    ],
+    "groups": 145,
+    "n": 889
+   }
+  },
+  "the farmer had mentioned none": {
+   "nested: best of all settings (headline)": {
+    "mean": 0.343,
+    "ci95_t": [
+     0.265,
+     0.421
+    ],
+    "groups": 107,
+    "n": 196
+   },
+   "simple rule: ask about a mentioned detail": {
+    "mean": 0.31,
+    "ci95_t": [
+     0.234,
+     0.387
+    ],
+    "groups": 107,
+    "n": 196
+   },
+   "current planner: 605 interviews, first question, scenario text": {
+    "mean": 0.089,
+    "ci95_t": [
+     0.047,
+     0.131
+    ],
+    "groups": 107,
+    "n": 196
+   },
+   "headline minus simple rule": {
+    "mean": 0.033,
+    "ci95_t": [
+     -0.039,
+     0.105
+    ],
+    "groups": 107,
+    "n": 196
+   }
+  },
+  "farmer's words did not already ask about the target detail": {
+   "nested: best of all settings (headline)": {
+    "mean": 0.389,
+    "ci95_t": [
+     0.352,
+     0.426
+    ],
+    "groups": 146,
+    "n": 1066
+   },
+   "simple rule: ask about a mentioned detail": {
+    "mean": 0.334,
+    "ci95_t": [
+     0.295,
+     0.373
+    ],
+    "groups": 146,
+    "n": 1066
+   },
+   "current planner: 605 interviews, first question, scenario text": {
+    "mean": 0.242,
+    "ci95_t": [
+     0.207,
+     0.277
+    ],
+    "groups": 146,
+    "n": 1066
+   },
+   "headline minus simple rule": {
+    "mean": 0.055,
+    "ci95_t": [
+     0.025,
+     0.086
+    ],
+    "groups": 146,
+    "n": 1066
+   }
+  },
+  "interviews with speaker names as recorded": {
+   "nested: best of all settings (headline)": {
+    "mean": 0.393,
+    "ci95_t": [
+     0.354,
+     0.431
+    ],
+    "groups": 146,
+    "n": 1047
+   },
+   "simple rule: ask about a mentioned detail": {
+    "mean": 0.334,
+    "ci95_t": [
+     0.296,
+     0.373
+    ],
+    "groups": 146,
+    "n": 1047
+   },
+   "current planner: 605 interviews, first question, scenario text": {
+    "mean": 0.246,
+    "ci95_t": [
+     0.211,
+     0.281
+    ],
+    "groups": 146,
+    "n": 1047
+   },
+   "headline minus simple rule": {
+    "mean": 0.058,
+    "ci95_t": [
+     0.025,
+     0.092
+    ],
+    "groups": 146,
+    "n": 1047
+   }
+  }
+ },
+ "sensitivity, next question": {
+  "case crop given instead of the crop in the farmer's words": {
+   "headline": {
+    "mean": 0.39,
+    "ci95_t": [
+     0.353,
+     0.427
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "current planner": {
+    "mean": 0.244,
+    "ci95_t": [
+     0.211,
+     0.278
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "headline: farmer's words minus case crop": {
+    "mean": 0.004,
+    "ci95_t": [
+     -0.009,
+     0.017
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "current planner: farmer's words minus case crop": {
+    "mean": 0.004,
+    "ci95_t": [
+     -0.005,
+     0.014
+    ],
+    "groups": 146,
+    "n": 1085
+   },
+   "headline minus simple rule": {
+    "mean": 0.048,
+    "ci95_t": [
+     0.017,
+     0.08
+    ],
+    "groups": 146,
+    "n": 1085
+   }
+  },
+  "also skip details Gemma says are answered": {
+   "rows checked": 400,
+   "rows where the right detail is then skipped": 8,
+   "headline": {
+    "mean": 0.356,
+    "ci95_t": [
+     0.298,
+     0.413
+    ],
+    "groups": 132,
+    "n": 400
+   },
+   "simple rule": {
+    "mean": 0.31,
+    "ci95_t": [
+     0.253,
+     0.367
+    ],
+    "groups": 132,
+    "n": 400
+   },
+   "headline minus simple rule": {
+    "mean": 0.045,
+    "ci95_t": [
+     -0.011,
+     0.101
+    ],
+    "groups": 132,
+    "n": 400
+   },
+   "headline without this skip, same rows": {
+    "mean": 0.36,
+    "ci95_t": [
+     0.302,
+     0.418
+    ],
+    "groups": 132,
+    "n": 400
+   }
+  }
+ }
+}

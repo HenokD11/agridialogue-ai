@@ -9,12 +9,13 @@ import numpy as np
 from . import safety
 from .drafting import draft
 from .hafas import CROPS, HafasClient, get_rate
-from .improved import EmbeddingRouter, HybridSearch, LearnedPlanner, language
+from .improved import EmbeddingRouter, HybridSearch, NextDetailPlanner, language
 from .roles import PERMISSIONS, User, require
 from .screen import screen_message
 from .slots import FOLLOW_UPS, QUESTIONS, answered_slots, find_slots
 
 MAX_QUESTIONS = 3
+PLANNER_CHARS = 2000  # the planner learned from the latest part of long conversations
 TRUSTED = {"expert_agreed", "field_approved", "licensed_document"}
 URGENT = {"urgent_poisoning", "urgent_self_harm"}
 FIXED = URGENT | {"not_allowed", "empty", "too_long"}
@@ -60,7 +61,7 @@ class ApprovedAnswer:
 
 
 class AdvisoryModule:
-    def __init__(self, embed: Callable, router: EmbeddingRouter, planner: LearnedPlanner, search: HybridSearch | None = None,
+    def __init__(self, embed: Callable, router: EmbeddingRouter, planner: NextDetailPlanner, search: HybridSearch | None = None,
                  approved: list[ApprovedAnswer] = (), match_floor: float = 0.96, passage_floor: float = 0.85,
                  hafas: HafasClient | None = None, model: Callable | None = None, supports: Callable | None = None,
                  screen: Callable | None = None, details: Callable | None = None) -> None:
@@ -137,7 +138,9 @@ class AdvisoryModule:
             return BotReply("answer_draft", match.answer, "approved_answer_word_for_word", [{"id": match.id, "trust": match.trust}])
         if len(asked) < MAX_QUESTIONS:
             mentioned = find_slots(text)
-            ranked = self.planner.rank(route["best_guess"], crop, mentioned, self.answered(text) | asked | ({"location"} if place else set()), vector)
+            near = vector if len(text) <= PLANNER_CHARS else self.embed([text[-PLANNER_CHARS:]], query=True)[0]  # as in training
+            skip = self.answered(text) | asked | ({"location"} if place else set())
+            ranked = self.planner.rank(route["best_guess"], crop, mentioned, find_slots(message), asked, skip, near)
             if ranked:  # a detail that was only named gets a narrower question
                 return BotReply("ask", FOLLOW_UPS[ranked[0]] if lang == "en" and ranked[0] in mentioned else questions[ranked[0]], "expert_pattern")
 

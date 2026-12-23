@@ -32,14 +32,14 @@ def demo_assistant() -> Assistant:
 
 
 def demo_module():
-    """The version 0.2.0 flow with word-count stand-ins for the language models and a mock rate service."""
+    """The version 0.3.0 flow with word-count stand-ins for the language models and a mock rate service."""
     import zlib
 
     import numpy as np
 
     from .bot_adapter import AdvisoryModule, ApprovedAnswer
     from .hafas import MockHafas
-    from .improved import EmbeddingRouter, LearnedPlanner
+    from .improved import EmbeddingRouter, NextDetailPlanner
 
     def embed(texts, query=False):
         out = np.zeros((len(texts), 256))
@@ -49,15 +49,15 @@ def demo_module():
         return out / np.maximum(np.linalg.norm(out, axis=1, keepdims=True), 1e-9)
 
     texts, kinds = [s["text"] for s in SCENARIOS] * 5, [s["decision_type"] for s in SCENARIOS] * 5
-    asked = [{"diagnosis": {"symptom"}, "market": {"market"}, "input_investment": {"soil"}}[k] for k in kinds]
-    planner = LearnedPlanner().fit(kinds, ["teff"] * len(kinds), [set()] * len(kinds), list(embed(texts)), asked)
+    target, none = [{"diagnosis": "symptom", "market": "market", "input_investment": "soil"}[k] for k in kinds], [set()] * len(kinds)
+    planner = NextDetailPlanner().fit(kinds, ["teff"] * len(kinds), none, none, none, [0] * len(kinds), embed(texts), target)
     answer = ApprovedAnswer("demo-1", "Should I sell teff now?", STUDIO[0]["turns"][1]["text"], "teff")
     return AdvisoryModule(embed, EmbeddingRouter().fit(embed(texts), kinds), planner, approved=[answer], hafas=MockHafas())
 
 
 def main() -> None:
     farmer, module = User("demo", Role.FARMER, consent=True), demo_module()
-    print("Version 0.2.0 (invented data, stand-ins for the models, mock rates)")
+    print("Version 0.3.0 (invented data, stand-ins for the models, mock rates)")
     for text in ("Should I sell teff now?", "My wheat leaves are yellow", "How much urea for my wheat?", "How much urea for my maize?",
                  "Which herbicide for my teff?", "My ox drank the herbicide"):
         r = module.handle(text, farmer, place=(11.0, 38.0))

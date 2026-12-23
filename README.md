@@ -2,7 +2,7 @@
 
 AI/ML analytics module for AgriDialogue, built from expert and farmer Q&A on teff, wheat, maize and sorghum in Ethiopia. It is designed to feed a Telegram advisory chatbot.
 
-**Status: tested prototype, version 0.2.0 (readiness level 4).** It is not connected to a live bot and no farmer has used it. Drafts go to an expert, never straight to a farmer.
+**Status: tested prototype, version 0.3.0 (readiness level 4).** It is not connected to a live bot and no farmer has used it. Drafts go to an expert, never straight to a farmer.
 
 ## What it does
 
@@ -10,7 +10,8 @@ AI/ML analytics module for AgriDialogue, built from expert and farmer Q&A on tef
 | --- | --- |
 | `bot_adapter.py` | One function for the bot: message in; ask, answer, rate, fixed message or escalate out |
 | `safety.py`, `screen.py` | Fixed rules in English and Amharic, then a local model that can only add caution |
-| `improved.py` | Decision type, first question to ask, and search |
+| `improved.py` | Decision type, next question to ask, and search |
+| `annotate.py` | A local model labels expert questions by topic, for training |
 | `details.py` | A local model reads which details the farmer has already answered. Optional |
 | `hafas.py` | Fertilizer rates: HaFAS for teff, wheat and sorghum, DST for maize |
 | `knowledge.py`, `drafting.py` | Openly licensed passages, and drafts whose every claim is checked |
@@ -54,6 +55,7 @@ The demo and tests use invented examples and need no models. To repeat the repor
 
 ```text
 experiments/reproduce.sh <data folder> <private folder>
+experiments/train_all.sh <data folder> <private folder> <local model addresses>
 ```
 
 To use it from a bot, see `docs/integration.md`.

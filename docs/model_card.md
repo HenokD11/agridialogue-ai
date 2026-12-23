@@ -1,4 +1,4 @@
-# Model card: AgriDialogue AI 0.2.0 (D6)
+# Model card: AgriDialogue AI 0.3.0 (D6)
 
 **Status:** tested prototype, readiness level 4. Not connected to a live bot. No farmer has used it.
 
@@ -20,14 +20,14 @@
 
 | Part | Method | Built from | Licence |
 |---|---|---|---|
-| Router | Multilingual E5 embeddings and logistic regression | 439 scenario briefs and studio questions | E5: MIT |
-| Question planner | Logistic regression per detail, with a checklist | 605 field interviews, transcribed and machine translated | |
+| Router | Multilingual E5 embeddings and logistic regression | 439 scenario briefs and studio questions. Amharic messages use a second model that also learns from Amharic interview text | E5: MIT |
+| Question planner | Logistic regression per detail, with extra weight on details the farmer named | 2,160 expert questions in 1,085 field interviews, transcribed and machine translated. Local Gemma labelled the topics | |
 | Search | Word search joined with E5 | 10 passages from one ICARDA and ARARI guide | Guide: CC BY 4.0 |
 | Safety | Word rules, then Gemma 4 31B run locally | Rules and a prompt | Gemma: Apache 2.0 |
 | Drafting | Gemma 4 31B, with MiniCheck checking each claim | Not trained by us | MiniCheck: MIT |
 | Rates | HaFAS for teff, wheat and sorghum; DST for maize | Tested with stand-ins only | |
 
-Nothing was fine-tuned. All 65 bench dialogues and close copies were kept out of training. The Gemma, E5 and MiniCheck versions are pinned.
+No language model in the module is fine-tuned. Fine-tuned E5 and AfroXLMR were tried and did not beat the router. All 65 bench dialogues and close copies were kept out of training. The Gemma, E5 and MiniCheck versions are pinned.
 
 ## Results
 
@@ -45,8 +45,9 @@ The planner was changed after this run. In cross-validation it went from 23% to 
 
 - **Only 3 expert-agreed answers exist**, so nearly every conversation ends with an expert.
 - The router missed all 16 risk management dialogues, and its confidence is unreliable on new dialogues.
-- Amharic messages never get a trusted decision type (35% right, against 30% by guessing).
+- Amharic messages never get a trusted decision type (45% right, against 27% by guessing the commonest).
 - The bench is English and covers highland farms.
-- The planner's checklist was written from general agronomy, not by an agronomist on this project.
+- The planner copies the topics experts asked about. No agronomist has judged whether its questions are useful.
+- When the router is "sure" about a farmer's own words, it is right about half the time (52%).
 - Names may remain in the source tables. They must be checked before the data is shared.
 - Safety tests used invented messages written by AI.
