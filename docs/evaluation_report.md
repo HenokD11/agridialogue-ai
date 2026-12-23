@@ -1,6 +1,6 @@
 # Evaluation report (D4)
 
-23 December 2026. Code scored: commit `f1f992f`, run once on the bench. All numbers are in `docs/results.json` (bench) and `docs/cv_results.json` (cross-validation).
+23 December 2026. Code scored: commit `a65e595` (`f1f992f` in the private development history, as written in `results.json`), run once on the bench. All numbers are in `docs/results.json` (bench) and `docs/cv_results.json` (cross-validation).
 
 ## Main result
 
