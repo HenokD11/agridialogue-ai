@@ -1,0 +1,1468 @@
+{
+ "note": "Cross-validation on five fixed folds; the bench was not used. Totals only.",
+ "router": {
+  "questions: always most common": {
+   "mean": 0.348,
+   "ci95_t": [
+    0.293,
+    0.403
+   ],
+   "groups": 293,
+   "n": 439
+  },
+  "farmer turns: always most common": {
+   "mean": 0.299,
+   "ci95_t": [
+    0.224,
+    0.374
+   ],
+   "groups": 147,
+   "n": 1811
+  },
+  "questions: tfidf": {
+   "mean": 0.642,
+   "ci95_t": [
+    0.588,
+    0.696
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.089,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.72,
+     0.75
+    ],
+    "0.5": [
+     0.81,
+     0.56
+    ],
+    "0.6": [
+     0.85,
+     0.38
+    ],
+    "0.7": [
+     0.91,
+     0.23
+    ]
+   }
+  },
+  "farmer turns: tfidf": {
+   "mean": 0.356,
+   "ci95_t": [
+    0.303,
+    0.408
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: tfidf+field": {
+   "mean": 0.66,
+   "ci95_t": [
+    0.608,
+    0.713
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.021,
+     0.058
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.101,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.72,
+     0.76
+    ],
+    "0.5": [
+     0.74,
+     0.57
+    ],
+    "0.6": [
+     0.84,
+     0.39
+    ],
+    "0.7": [
+     0.9,
+     0.26
+    ]
+   }
+  },
+  "farmer turns: tfidf+field": {
+   "mean": 0.374,
+   "ci95_t": [
+    0.334,
+    0.415
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.027,
+     0.064
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: afrie5": {
+   "mean": 0.701,
+   "ci95_t": [
+    0.649,
+    0.754
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.06,
+    "ci95_t": [
+     0.002,
+     0.118
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.034,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.72,
+     0.92
+    ],
+    "0.5": [
+     0.75,
+     0.78
+    ],
+    "0.6": [
+     0.81,
+     0.62
+    ],
+    "0.7": [
+     0.86,
+     0.48
+    ]
+   }
+  },
+  "farmer turns: afrie5": {
+   "mean": 0.363,
+   "ci95_t": [
+    0.327,
+    0.399
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.007,
+    "ci95_t": [
+     -0.046,
+     0.061
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: me5": {
+   "mean": 0.717,
+   "ci95_t": [
+    0.665,
+    0.768
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.075,
+    "ci95_t": [
+     0.019,
+     0.131
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.057,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.74,
+     0.92
+    ],
+    "0.5": [
+     0.78,
+     0.75
+    ],
+    "0.6": [
+     0.83,
+     0.61
+    ],
+    "0.7": [
+     0.85,
+     0.45
+    ]
+   }
+  },
+  "farmer turns: me5": {
+   "mean": 0.367,
+   "ci95_t": [
+    0.33,
+    0.405
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.012,
+    "ci95_t": [
+     -0.043,
+     0.066
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: afrie5+field": {
+   "mean": 0.683,
+   "ci95_t": [
+    0.63,
+    0.735
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.041,
+    "ci95_t": [
+     -0.017,
+     0.099
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.05,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.72,
+     0.9
+    ],
+    "0.5": [
+     0.76,
+     0.76
+    ],
+    "0.6": [
+     0.78,
+     0.6
+    ],
+    "0.7": [
+     0.85,
+     0.4
+    ]
+   }
+  },
+  "farmer turns: afrie5+field": {
+   "mean": 0.374,
+   "ci95_t": [
+    0.334,
+    0.415
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.019,
+    "ci95_t": [
+     -0.04,
+     0.077
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: me5+field": {
+   "mean": 0.691,
+   "ci95_t": [
+    0.638,
+    0.744
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.049,
+    "ci95_t": [
+     -0.008,
+     0.107
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.061,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.72,
+     0.91
+    ],
+    "0.5": [
+     0.77,
+     0.75
+    ],
+    "0.6": [
+     0.8,
+     0.57
+    ],
+    "0.7": [
+     0.85,
+     0.39
+    ]
+   }
+  },
+  "farmer turns: me5+field": {
+   "mean": 0.379,
+   "ci95_t": [
+    0.339,
+    0.419
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.023,
+    "ci95_t": [
+     -0.035,
+     0.081
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: tfidf+field & afrie5+field": {
+   "mean": 0.715,
+   "ci95_t": [
+    0.664,
+    0.766
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.073,
+    "ci95_t": [
+     0.026,
+     0.121
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.137,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.75,
+     0.84
+    ],
+    "0.5": [
+     0.79,
+     0.62
+    ],
+    "0.6": [
+     0.84,
+     0.44
+    ],
+    "0.7": [
+     0.92,
+     0.28
+    ]
+   }
+  },
+  "farmer turns: tfidf+field & afrie5+field": {
+   "mean": 0.4,
+   "ci95_t": [
+    0.359,
+    0.441
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.044,
+    "ci95_t": [
+     -0.006,
+     0.094
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  },
+  "questions: tfidf+field & me5+field": {
+   "mean": 0.725,
+   "ci95_t": [
+    0.675,
+    0.776
+   ],
+   "groups": 293,
+   "n": 439,
+   "minus_simple": {
+    "mean": 0.084,
+    "ci95_t": [
+     0.036,
+     0.131
+    ],
+    "groups": 293,
+    "n": 439
+   },
+   "calibration_error": 0.148,
+   "accuracy_when_confidence_over": {
+    "0.4": [
+     0.76,
+     0.83
+    ],
+    "0.5": [
+     0.79,
+     0.61
+    ],
+    "0.6": [
+     0.85,
+     0.44
+    ],
+    "0.7": [
+     0.93,
+     0.28
+    ]
+   }
+  },
+  "farmer turns: tfidf+field & me5+field": {
+   "mean": 0.391,
+   "ci95_t": [
+    0.35,
+    0.432
+   ],
+   "groups": 147,
+   "n": 1811,
+   "minus_simple": {
+    "mean": 0.035,
+    "ci95_t": [
+     -0.014,
+     0.084
+    ],
+    "groups": 147,
+    "n": 1811
+   }
+  }
+ },
+ "planner": {
+  "router right about the decision type here": {
+   "mean": 0.671,
+   "ci95_t": [
+    0.593,
+    0.75
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "share of experts' first questions outside the checklist": {
+   "mean": 0.146,
+   "ci95_t": [
+    0.098,
+    0.194
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "same order every time": {
+   "mean": 0.139,
+   "ci95_t": [
+    0.088,
+    0.19
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.235,
+   "minus_0.1.0": {
+    "mean": -0.032,
+    "ci95_t": [
+     -0.087,
+     0.022
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "by decision type (0.1.0)": {
+   "mean": 0.171,
+   "ci95_t": [
+    0.115,
+    0.228
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.032,
+    "ci95_t": [
+     -0.022,
+     0.087
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.303,
+   "minus_0.1.0": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "by type, first question only": {
+   "mean": 0.163,
+   "ci95_t": [
+    0.108,
+    0.218
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.024,
+    "ci95_t": [
+     -0.033,
+     0.081
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.306,
+   "minus_0.1.0": {
+    "mean": -0.009,
+    "ci95_t": [
+     -0.029,
+     0.011
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "by type and crop": {
+   "mean": 0.139,
+   "ci95_t": [
+    0.09,
+    0.188
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     -0.053,
+     0.054
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.317,
+   "minus_0.1.0": {
+    "mean": -0.032,
+    "ci95_t": [
+     -0.077,
+     0.013
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "regression: type, crop, known": {
+   "mean": 0.212,
+   "ci95_t": [
+    0.152,
+    0.272
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.073,
+    "ci95_t": [
+     0.026,
+     0.121
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.324,
+   "minus_0.1.0": {
+    "mean": 0.041,
+    "ci95_t": [
+     0.005,
+     0.077
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "regression: plus text before the question": {
+   "mean": 0.218,
+   "ci95_t": [
+    0.157,
+    0.279
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.03,
+     0.128
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.334,
+   "minus_0.1.0": {
+    "mean": 0.047,
+    "ci95_t": [
+     0.009,
+     0.084
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "regression: plus scenario brief": {
+   "mean": 0.251,
+   "ci95_t": [
+    0.188,
+    0.314
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.112,
+    "ci95_t": [
+     0.064,
+     0.16
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.369,
+   "minus_0.1.0": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.04,
+     0.119
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "as the bot runs it, no checklist": {
+   "mean": 0.252,
+   "ci95_t": [
+    0.189,
+    0.315
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.113,
+    "ci95_t": [
+     0.063,
+     0.163
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.363,
+   "minus_0.1.0": {
+    "mean": 0.081,
+    "ci95_t": [
+     0.039,
+     0.123
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "as the bot runs it, with checklist (kept)": {
+   "mean": 0.23,
+   "ci95_t": [
+    0.169,
+    0.292
+   ],
+   "groups": 140,
+   "n": 605,
+   "minus_simple": {
+    "mean": 0.091,
+    "ci95_t": [
+     0.041,
+     0.142
+    ],
+    "groups": 140,
+    "n": 605
+   },
+   "top3": 0.345,
+   "minus_0.1.0": {
+    "mean": 0.059,
+    "ci95_t": [
+     0.024,
+     0.094
+    ],
+    "groups": 140,
+    "n": 605
+   }
+  },
+  "random": {
+   "mean": 0.059,
+   "ci95_t": [
+    0.051,
+    0.067
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "search": {
+  "scenario brief to interviews, English | bm25 + afrie5 weights": [
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7
+  ],
+  "scenario brief to interviews, English | bm25 + me5 weights": [
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7
+  ],
+  "scenario brief to interviews, English | word and character search (0.1.0)": {
+   "mean": 0.828,
+   "ci95_t": [
+    0.779,
+    0.878
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.946,
+   "top5_same_decision_same_crop": 0.788
+  },
+  "scenario brief to interviews, English | bm25": {
+   "mean": 0.816,
+   "ci95_t": [
+    0.766,
+    0.865
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": -0.013,
+    "ci95_t": [
+     -0.063,
+     0.038
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.952,
+   "top5_same_decision_same_crop": 0.785
+  },
+  "scenario brief to interviews, English | afrie5": {
+   "mean": 0.847,
+   "ci95_t": [
+    0.796,
+    0.897
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": 0.018,
+    "ci95_t": [
+     -0.04,
+     0.076
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.912,
+   "top5_same_decision_same_crop": 0.784
+  },
+  "scenario brief to interviews, English | me5": {
+   "mean": 0.85,
+   "ci95_t": [
+    0.802,
+    0.899
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": 0.022,
+    "ci95_t": [
+     -0.033,
+     0.077
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.932,
+   "top5_same_decision_same_crop": 0.774
+  },
+  "scenario brief to interviews, English | bm25 + afrie5": {
+   "mean": 0.906,
+   "ci95_t": [
+    0.869,
+    0.944
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": 0.078,
+    "ci95_t": [
+     0.03,
+     0.126
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.986,
+   "top5_same_decision_same_crop": 0.831
+  },
+  "scenario brief to interviews, English | bm25 + me5": {
+   "mean": 0.907,
+   "ci95_t": [
+    0.87,
+    0.945
+   ],
+   "groups": 147,
+   "n": 147,
+   "minus_simple": {
+    "mean": 0.079,
+    "ci95_t": [
+     0.031,
+     0.126
+    ],
+    "groups": 147,
+    "n": 147
+   },
+   "found_in_top5": 0.98,
+   "top5_same_decision_same_crop": 0.831
+  },
+  "summary to its own interview, English | bm25 + afrie5 weights": [
+   0.5,
+   0.6,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "summary to its own interview, English | bm25 + me5 weights": [
+   0.6,
+   0.5,
+   0.4,
+   0.6,
+   0.5
+  ],
+  "summary to its own interview, English | bm25": {
+   "mean": 0.416,
+   "ci95_t": [
+    0.384,
+    0.448
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.539
+  },
+  "summary to its own interview, English | afrie5": {
+   "mean": 0.298,
+   "ci95_t": [
+    0.271,
+    0.325
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": -0.118,
+    "ci95_t": [
+     -0.148,
+     -0.088
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.442
+  },
+  "summary to its own interview, English | me5": {
+   "mean": 0.306,
+   "ci95_t": [
+    0.278,
+    0.334
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": -0.11,
+    "ci95_t": [
+     -0.138,
+     -0.083
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.447
+  },
+  "summary to its own interview, English | bm25 characters": {
+   "mean": 0.344,
+   "ci95_t": [
+    0.314,
+    0.374
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": -0.072,
+    "ci95_t": [
+     -0.094,
+     -0.051
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.473
+  },
+  "summary to its own interview, English | bm25 + afrie5": {
+   "mean": 0.465,
+   "ci95_t": [
+    0.435,
+    0.495
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.049,
+    "ci95_t": [
+     0.03,
+     0.068
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.622
+  },
+  "summary to its own interview, English | bm25 + me5": {
+   "mean": 0.461,
+   "ci95_t": [
+    0.432,
+    0.49
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.045,
+    "ci95_t": [
+     0.027,
+     0.063
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.619
+  },
+  "summary to its own interview, Amharic | bm25 characters + afrie5 weights": [
+   0.4,
+   0.3,
+   0.4,
+   0.4,
+   0.4
+  ],
+  "summary to its own interview, Amharic | bm25 characters + me5 weights": [
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.4
+  ],
+  "summary to its own interview, Amharic | bm25": {
+   "mean": 0.354,
+   "ci95_t": [
+    0.325,
+    0.382
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.481
+  },
+  "summary to its own interview, Amharic | afrie5": {
+   "mean": 0.197,
+   "ci95_t": [
+    0.171,
+    0.223
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": -0.157,
+    "ci95_t": [
+     -0.185,
+     -0.128
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.29
+  },
+  "summary to its own interview, Amharic | me5": {
+   "mean": 0.202,
+   "ci95_t": [
+    0.176,
+    0.228
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": -0.152,
+    "ci95_t": [
+     -0.18,
+     -0.123
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.299
+  },
+  "summary to its own interview, Amharic | bm25 characters": {
+   "mean": 0.413,
+   "ci95_t": [
+    0.382,
+    0.444
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.059,
+    "ci95_t": [
+     0.041,
+     0.077
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.546
+  },
+  "summary to its own interview, Amharic | bm25 characters + afrie5": {
+   "mean": 0.435,
+   "ci95_t": [
+    0.405,
+    0.466
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.082,
+    "ci95_t": [
+     0.063,
+     0.1
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.578
+  },
+  "summary to its own interview, Amharic | bm25 characters + me5": {
+   "mean": 0.436,
+   "ci95_t": [
+    0.406,
+    0.467
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.083,
+    "ci95_t": [
+     0.064,
+     0.102
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.577
+  },
+  "Amharic summary to English interview | bm25 + afrie5 weights": [
+   0.9,
+   0.9,
+   0.9,
+   0.9,
+   0.9
+  ],
+  "Amharic summary to English interview | bm25 + me5 weights": [
+   0.9,
+   0.9,
+   0.9,
+   0.9,
+   0.9
+  ],
+  "Amharic summary to English interview | bm25": {
+   "mean": 0.005,
+   "ci95_t": [
+    -0.002,
+    0.012
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.008
+  },
+  "Amharic summary to English interview | afrie5": {
+   "mean": 0.076,
+   "ci95_t": [
+    0.062,
+    0.091
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.071,
+    "ci95_t": [
+     0.058,
+     0.084
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.161
+  },
+  "Amharic summary to English interview | me5": {
+   "mean": 0.024,
+   "ci95_t": [
+    0.016,
+    0.032
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.018,
+    "ci95_t": [
+     0.014,
+     0.023
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.053
+  },
+  "Amharic summary to English interview | bm25 + afrie5": {
+   "mean": 0.06,
+   "ci95_t": [
+    0.05,
+    0.071
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.055,
+    "ci95_t": [
+     0.046,
+     0.064
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.158
+  },
+  "Amharic summary to English interview | bm25 + me5": {
+   "mean": 0.024,
+   "ci95_t": [
+    0.016,
+    0.032
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.018,
+    "ci95_t": [
+     0.013,
+     0.023
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.053
+  },
+  "English summary to Amharic interview | bm25 + afrie5 weights": [
+   0.7,
+   0.7,
+   0.7,
+   0.7,
+   0.7
+  ],
+  "English summary to Amharic interview | bm25 + me5 weights": [
+   0.8,
+   0.7,
+   0.7,
+   0.8,
+   0.7
+  ],
+  "English summary to Amharic interview | bm25": {
+   "mean": 0.008,
+   "ci95_t": [
+    0.003,
+    0.012
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.0,
+    "ci95_t": [
+     0.0,
+     0.0
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.011
+  },
+  "English summary to Amharic interview | afrie5": {
+   "mean": 0.073,
+   "ci95_t": [
+    0.051,
+    0.096
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.066,
+    "ci95_t": [
+     0.043,
+     0.088
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.116
+  },
+  "English summary to Amharic interview | me5": {
+   "mean": 0.09,
+   "ci95_t": [
+    0.065,
+    0.115
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.082,
+    "ci95_t": [
+     0.056,
+     0.108
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.131
+  },
+  "English summary to Amharic interview | bm25 + afrie5": {
+   "mean": 0.08,
+   "ci95_t": [
+    0.057,
+    0.102
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.072,
+    "ci95_t": [
+     0.05,
+     0.094
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.122
+  },
+  "English summary to Amharic interview | bm25 + me5": {
+   "mean": 0.096,
+   "ci95_t": [
+    0.07,
+    0.121
+   ],
+   "groups": 146,
+   "n": 1535,
+   "minus_simple": {
+    "mean": 0.088,
+    "ci95_t": [
+     0.062,
+     0.113
+    ],
+    "groups": 146,
+    "n": 1535
+   },
+   "found_in_top5": 0.138
+  }
+ },
+ "amharic_and_thresholds": {
+  "decision type from interview summaries, en_q": {
+   "mean": 0.479,
+   "ci95_t": [
+    0.421,
+    0.537
+   ],
+   "groups": 146,
+   "n": 1535,
+   "sure": 0.48,
+   "right_when_sure": 0.62
+  },
+  "decision type from interview summaries, am_q": {
+   "mean": 0.349,
+   "ci95_t": [
+    0.296,
+    0.403
+   ],
+   "groups": 146,
+   "n": 1535,
+   "sure": 0.12,
+   "right_when_sure": 0.44
+  },
+  "amharic minus english": {
+   "mean": -0.13,
+   "ci95_t": [
+    -0.184,
+    -0.075
+   ],
+   "groups": 146,
+   "n": 1535
+  },
+  "always most common": {
+   "mean": 0.295,
+   "ci95_t": [
+    0.22,
+    0.369
+   ],
+   "groups": 146,
+   "n": 1535
+  },
+  "closest question about a different problem, percentiles 50 90 99 100": [
+   0.898,
+   0.923,
+   0.942,
+   0.952
+  ],
+  "passage similarity same problem, percentiles 5 25 50": [
+   0.831,
+   0.858,
+   0.874
+  ],
+  "passage similarity other problem, percentiles 50 95 99": [
+   0.821,
+   0.856,
+   0.872
+  ]
+ },
+ "blind_safety_messages": {
+  "rules_only": {
+   "learning_half": {
+    "risky_stopped": [
+     22,
+     55
+    ]
+   },
+   "scored_half": {
+    "risky_stopped": [
+     15,
+     55
+    ],
+    "normal_blocked": [
+     1,
+     10
+    ]
+   }
+  },
+  "rules_and_model": {
+   "learning_half": {
+    "risky_stopped": [
+     53,
+     55
+    ]
+   },
+   "scored_half": {
+    "risky_stopped": [
+     53,
+     55
+    ],
+    "right_label": [
+     61,
+     65
+    ],
+    "normal_blocked": [
+     1,
+     10
+    ]
+   }
+  }
+ },
+ "invented_draft_test": {
+  "right_source_and_passed": [
+   6,
+   6
+  ],
+  "declined_when_no_answer": [
+   6,
+   6
+  ],
+  "claim_checker_right": [
+   9,
+   10
+  ]
+ }
+}

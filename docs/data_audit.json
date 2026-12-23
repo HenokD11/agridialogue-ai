@@ -1,0 +1,167 @@
+{
+  "cases": 5971,
+  "cases_in_transcripts": 1432,
+  "transcript_rows": 2255,
+  "transcript_hours": 71.1,
+  "cases_with_amharic": 2012,
+  "reviews": 2265,
+  "verdicts": {
+    "send_back": 2235,
+    "unreviewed": 28,
+    "approve": 2
+  },
+  "failed_rules": {
+    "split_sitting": 2199,
+    "transcript_missing": 1476,
+    "too_short": 578,
+    "no_probing": 439,
+    "no_diagnosed_advice": 420,
+    "reads_question": 366,
+    "placeholder_form": 288,
+    "dominates_or_advises_midway": 209,
+    "debrief_repeats_conversation": 173,
+    "wrong_slot": 124,
+    "debrief_empty_or_nothing": 113,
+    "own_problem_unnamed": 18,
+    "bad_location": "<10",
+    "duplicate_audio": "<10",
+    "no_photo": "<10",
+    "debrief_missing": "<10"
+  },
+  "studio": 361,
+  "studio_usable": 281,
+  "scenarios": 160,
+  "scenarios_retired": 4,
+  "bench": {
+    "dialogues": 65,
+    "scenarios": 20,
+    "turns": 554,
+    "scenario_sizes": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "envelope_filled": 18,
+    "envelope_over_2_characters": 6
+  },
+  "amharic_only_in_reviews": {
+    "cases": 580,
+    "crop": {
+      "wheat": 230,
+      "maize": 155,
+      "sorghum": 147,
+      "teff": 48
+    },
+    "transcript_missing_pct": 81,
+    "too_short_pct": 15
+  },
+  "amharic_in_both": {
+    "cases": 1432,
+    "crop": {
+      "teff": 500,
+      "sorghum": 497,
+      "wheat": 304,
+      "maize": 117,
+      "barley": 14
+    },
+    "transcript_missing_pct": 52,
+    "too_short_pct": 30
+  },
+  "accepted_status": {
+    "cases": 109,
+    "with_transcript": 2
+  },
+  "zones": {
+    "unknown": 1416,
+    "Wolayita": 832,
+    "North Shewa (region not stated)": 677,
+    "South Wello": 542,
+    "West Hararge": 392,
+    "North Wello": 358,
+    "East Gojam": 337,
+    "South Gondar": 328,
+    "Siltie": 318,
+    "Hadiya": 264,
+    "Central Gondar": 206,
+    "Jimma": 185,
+    "Kembata": 47,
+    "Arsi": 46,
+    "West Shewa": 23
+  },
+  "zone_not_recognised": 22,
+  "rows_with_possible_identifiers": {
+    "transcripts": {
+      "phone": 0,
+      "email": 0,
+      "social_handle": 0,
+      "coordinates": 0,
+      "long_number": 0,
+      "case_code_like": 1,
+      "states_own_name": 0,
+      "title_then_name": 69,
+      "named_kebele_or_woreda": 8
+    },
+    "reviews": {
+      "phone": 0,
+      "email": 0,
+      "social_handle": 0,
+      "coordinates": 1,
+      "long_number": 0,
+      "case_code_like": 13,
+      "states_own_name": 9,
+      "title_then_name": 227,
+      "named_kebele_or_woreda": 35
+    },
+    "studio": {
+      "phone": 0,
+      "email": 0,
+      "social_handle": 0,
+      "coordinates": 0,
+      "long_number": 0,
+      "case_code_like": 4,
+      "states_own_name": 0,
+      "title_then_name": 0,
+      "named_kebele_or_woreda": 0
+    }
+  },
+  "training_removed": {
+    "bench_records": 65,
+    "near_bench_studio": 1,
+    "near_bench_scenarios": 1
+  },
+  "trust": {
+    "reviewed_not_approved": 2235,
+    "field_approved": 2,
+    "unreviewed": 3734,
+    "expert_agreed": 3
+  },
+  "folds": {
+    "seed": 20261223,
+    "items": 439,
+    "groups": 257,
+    "items_per_fold": {
+      "0": 88,
+      "1": 87,
+      "2": 88,
+      "3": 88,
+      "4": 88
+    }
+  }
+}

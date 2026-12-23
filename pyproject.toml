@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agridialogue-ai"
+version = "0.2.0"
+description = "AI/ML analytics module for the AgriDialogue advisory chatbot"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scikit-learn>=1.3,<1.14", "scipy>=1.10"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+models = ["torch>=2.4", "transformers>=5.0", "sentencepiece"]
+
+[tool.setuptools]
+packages = ["agridialogue_ai"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
