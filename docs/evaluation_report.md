@@ -1,25 +1,28 @@
 # Evaluation report (D4)
 
-23 December 2026. Code scored: commit `a65e595` (`f1f992f` in the private development history, as written in `results.json`), run once on the bench. All numbers are in `docs/results.json` (bench) and `docs/cv_results.json` (cross-validation).
+23 December 2026. Version 0.3.0 was scored once on the bench, as commit `39721f1` (`f72dd17` in the private development history, as written in `docs/results.json`). Version 0.2.0 was scored earlier the same day, as commit `a65e595` (`f1f992f` in `docs/results_0.2.0.json`). Cross-validation totals for 0.2.0 are in `docs/cv_results.json`.
 
 ## Main result
 
-**On the expert bench, the new router and question planner did not beat version 0.1.0.** They did in cross-validation, so those gains did not carry over to new expert dialogues. Search is the only part that looks better, and that is an early sign. Safety improved clearly on invented messages.
+**On the expert bench, the first question of version 0.3.0 matches the expert's in 45% of dialogues.** Version 0.2.0 reached 26%, version 0.1.0 31% and a fixed order 21%. The gain over the fixed order is larger than chance would explain, but only just. The gain over 0.1.0 could be chance.
 
-These are development figures: the bench had already been used while 0.1.0 was built.
+**The decision type did not improve: 38%, against 44% for 0.1.0.** Search looks better than 0.1.0, which is an early sign. Safety improved clearly on invented messages.
+
+These are development figures. The bench was used while 0.1.0 was built, and again for 0.2.0 and 0.3.0. No setting of 0.3.0 was chosen on it.
 
 ## Bench: 65 dialogues, 20 scenarios
 
 Ranges are 95% intervals from resampling scenarios.
 
-| Part | Simple baseline | 0.1.0 | Now | Now minus 0.1.0 |
-|---|---|---|---|---|
-| Crop named correctly | not measured | 90% | 90% (75 to 100) | 0 |
-| Decision type correct | 24%, always the most common | 44% | **38%** (19 to 58) | -6 points (-19 to +2) |
-| First question matches the expert's (49 dialogues) | 21%, same order every time | 31% | **26%** (11 to 43) | -6 points (-18 to +7) |
-| One of the top 3 questions matches (49) | 43%, same order every time | 44% | 42% (28 to 56) | -3 points (-15 to +8) |
-| Top 5 search results share the decision type | 20%, random, same crop | 33% | **41%** (26 to 57) | +8 points (+1 to +17) |
+| Part | Simple baseline | 0.1.0 | 0.2.0 | 0.3.0 | 0.3.0 minus 0.1.0 |
+|---|---|---|---|---|---|
+| Crop named correctly | not measured | 90% | 90% | 90% (75 to 100) | 0 |
+| Decision type correct | 24%, always the most common | 44% | 38% | **38%** (19 to 58) | -6 points (-19 to +2) |
+| First question matches the expert's (49 dialogues) | 21%, same order every time | 31% | 26% | **45%** (31 to 60) | +14 points (-10 to +36) |
+| One of the top 3 questions matches (49) | 43%, same order every time | 44% | 42% | **61%** (46 to 76) | +17 points (-9 to +42) |
+| Top 5 search results share the decision type | 20%, random, same crop | 33% | 41% | **41%** (26 to 57) | +8 points (+1 to +17) |
 
+- **First question:** 0.3.0 minus the fixed order is +24 points (3 to 44; t interval 1 to 47). Part of the gain comes from no longer treating a mentioned detail as answered. The fixed order and 0.1.0 still use that older rule. The simple rule "ask about a mentioned detail" was not run on the bench, so the bench does not show that the trained model is needed.
 - The search gain is uncertain. The stricter t interval runs from -1 to +17 points.
 - With 20 scenarios, only differences of about 16 to 32 points can be detected reliably.
 - **Confidence does not carry over.** When the router was "sure", it was right 49% of the time on the bench, against 78% in cross-validation.
@@ -49,9 +52,9 @@ Ranges are 95% intervals from resampling scenarios.
 
 Likely reasons for the gap, not tested: many training questions share a writing style that bench dialogues do not, and the bench is small.
 
-### Question planner fix, 2026-12-23 (after the bench run)
+### Question planner fix, 2026-12-23 (between 0.2.0 and 0.3.0)
 
-The rows above and the bench used a planner that treated a detail as known once the farmer named it. In 309 of the 605 interviews that made a match impossible. Now only details the farmer has *answered* are skipped. Gemma decides, or a few plain facts (area, planting date, price, woreda) if it is unavailable.
+The rows above and the 0.2.0 bench run used a planner that treated a detail as known once the farmer named it. In 309 of the 605 interviews that made a match impossible. Now only details the farmer has *answered* are skipped. Gemma decides, or a few plain facts (area, planting date, price, woreda) if it is unavailable.
 
 | First question matches, same interviews and folds | Old rule | New rule |
 |---|---|---|
@@ -65,7 +68,7 @@ The rows above and the bench used a planner that treated a detail as known once 
 - **The gain comes from the rule, not from the trained model.** The simple rule does as well as the model.
 - The gain on the 296 interviews could be chance (+5 points, -3 to +13).
 - A match means the same topic, not the same question or a useful one. An agronomist has not judged the questions.
-- **Not run on the bench.** The bench figures above are for the old rule.
+- This in-between version was not run on the bench.
 
 Totals: `planner_rule_results.json`. Code: `experiments/planner_rule.py`.
 

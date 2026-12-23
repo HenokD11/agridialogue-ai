@@ -1,8 +1,9 @@
 {
- "code": "f1f992fce47b03ca4929ee96e92de56aff6d95e1",
+ "code": "f72dd171e68d40d1096791cc4f5c2edfe938eda1",
  "built_from": {
   "router_examples": 439,
-  "planner_examples": 605,
+  "amharic_router_examples": 2325,
+  "planner_examples": 2160,
   "approved_answers": 3,
   "passages": 10
  },
@@ -156,16 +157,16 @@
    ]
   },
   "first_question.now": {
-   "mean": 0.259,
+   "mean": 0.454,
    "ci95": [
-    0.111,
-    0.426
+    0.315,
+    0.602
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    0.086,
-    0.433
+    0.296,
+    0.611
    ]
   },
   "search_top5_same_decision.0.1.0": {
@@ -234,16 +235,16 @@
    ]
   },
   "top3_questions.now": {
-   "mean": 0.417,
+   "mean": 0.611,
    "ci95": [
-    0.278,
-    0.556
+    0.463,
+    0.759
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    0.253,
-    0.581
+    0.441,
+    0.782
    ]
   }
  },
@@ -301,29 +302,29 @@
    ]
   },
   "first_question: now minus 0.1.0": {
-   "mean": -0.056,
+   "mean": 0.139,
    "ci95": [
-    -0.176,
-    0.065
+    -0.102,
+    0.361
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    -0.189,
-    0.078
+    -0.119,
+    0.397
    ]
   },
   "first_question: now minus baseline": {
-   "mean": 0.046,
+   "mean": 0.241,
    "ci95": [
-    -0.065,
-    0.176
+    0.028,
+    0.435
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    -0.086,
-    0.179
+    0.009,
+    0.472
    ]
   },
   "search_top5_same_decision: now minus 0.1.0": {
@@ -353,29 +354,29 @@
    ]
   },
   "top3_questions: now minus 0.1.0": {
-   "mean": -0.028,
+   "mean": 0.167,
    "ci95": [
-    -0.148,
-    0.083
+    -0.093,
+    0.417
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    -0.156,
-    0.1
+    -0.12,
+    0.454
    ]
   },
   "top3_questions: now minus baseline": {
-   "mean": -0.009,
+   "mean": 0.185,
    "ci95": [
-    -0.157,
-    0.139
+    -0.074,
+    0.435
    ],
    "scenarios": 18,
    "dialogues": 49,
    "ci95_t": [
-    -0.174,
-    0.155
+    -0.099,
+    0.469
    ]
   }
  },

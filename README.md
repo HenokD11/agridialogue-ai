@@ -33,15 +33,15 @@ AI/ML analytics module for AgriDialogue, built from expert and farmer Q&A on tef
 
 ## Results
 
-Scored once on 65 expert dialogues over 20 scenarios kept out of training.
+Each version was scored once on 65 expert dialogues over 20 scenarios kept out of training.
 
-| Part | Simple baseline | 0.1.0 | 0.2.0 |
-| --- | --- | --- | --- |
-| Decision type correct | 24% | 44% | 38% |
-| First question matches the expert's | 21% | 31% | 26% |
-| Search results share the decision type | 20% | 33% | 41% |
+| Part | Simple baseline | 0.1.0 | 0.2.0 | 0.3.0 |
+| --- | --- | --- | --- | --- |
+| Decision type correct | 24% | 44% | 38% | 38% |
+| First question matches the expert's | 21% | 31% | 26% | 45% |
+| Search results share the decision type | 20% | 33% | 41% | 41% |
 
-The new router and planner did better in cross-validation but not here. The bench is small, so neither version can be called better. See `docs/evaluation_report.md` for intervals and the safety tests.
+The first question improved and the decision type did not. The bench is small, so the gain over 0.1.0 could be chance. See `docs/evaluation_report.md` for intervals and the safety tests.
 
 ## Run it
 
