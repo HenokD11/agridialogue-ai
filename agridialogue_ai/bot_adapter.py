@@ -12,7 +12,7 @@ from .hafas import CROPS, HafasClient, get_rate
 from .improved import EmbeddingRouter, HybridSearch, LearnedPlanner, language
 from .roles import PERMISSIONS, User, require
 from .screen import screen_message
-from .slots import QUESTIONS, known_slots
+from .slots import FOLLOW_UPS, QUESTIONS, answered_slots, find_slots
 
 MAX_QUESTIONS = 3
 TRUSTED = {"expert_agreed", "field_approved", "licensed_document"}
@@ -63,12 +63,22 @@ class AdvisoryModule:
     def __init__(self, embed: Callable, router: EmbeddingRouter, planner: LearnedPlanner, search: HybridSearch | None = None,
                  approved: list[ApprovedAnswer] = (), match_floor: float = 0.96, passage_floor: float = 0.85,
                  hafas: HafasClient | None = None, model: Callable | None = None, supports: Callable | None = None,
-                 screen: Callable | None = None) -> None:
+                 screen: Callable | None = None, details: Callable | None = None) -> None:
         self.embed, self.router, self.planner, self.search = embed, router, planner, search
         self.approved = [a for a in approved if a.trust in TRUSTED]
         self.approved_vectors = embed([a.question for a in self.approved], query=True) if self.approved else None
         self.match_floor, self.passage_floor = match_floor, passage_floor
-        self.hafas, self.model, self.supports, self.screen = hafas, model, supports, screen
+        self.hafas, self.model, self.supports, self.screen, self.details = hafas, model, supports, screen, details
+
+    def answered(self, text: str) -> set[str]:
+        """Details the farmer has already given. The local model reads English text; plain facts are always recognised."""
+        facts = answered_slots(text)
+        if self.details is None or language(text) != "en":
+            return facts
+        try:
+            return facts | set(self.details(text))
+        except Exception:  # asking about something already said is a small harm; failing to reply is a larger one
+            return facts
 
     def handle(self, message: str, user: User, history: list[Turn] = (), place: tuple[float, float] | None = None,
                on_behalf: bool = False) -> BotReply:
@@ -94,7 +104,7 @@ class AdvisoryModule:
             return BotReply("escalate", fixed("expert"), reason, for_expert={"urgent": False, "conversation": said, **extra})
 
         questions = QUESTIONS_AM if lang == "am" else QUESTIONS
-        asked = {s for t in history if t.role == "bot" for q in (QUESTIONS, QUESTIONS_AM) for s, v in q.items() if v == t.text}
+        asked = {s for t in history if t.role == "bot" for q in (QUESTIONS, FOLLOW_UPS, QUESTIONS_AM) for s, v in q.items() if v == t.text}
 
         def ask(slot: str, reason: str) -> BotReply:
             if len(asked) >= MAX_QUESTIONS or slot in asked:
@@ -125,10 +135,11 @@ class AdvisoryModule:
         match = self._approved(vector, crop, lang)
         if match:
             return BotReply("answer_draft", match.answer, "approved_answer_word_for_word", [{"id": match.id, "trust": match.trust}])
-        known = known_slots(text) | asked | ({"location"} if place else set())
-        ranked = self.planner.rank(route["best_guess"], crop, known, vector)
-        if len(asked) < MAX_QUESTIONS and ranked:
-            return ask(ranked[0], "expert_pattern")
+        if len(asked) < MAX_QUESTIONS:
+            mentioned = find_slots(text)
+            ranked = self.planner.rank(route["best_guess"], crop, mentioned, self.answered(text) | asked | ({"location"} if place else set()), vector)
+            if ranked:  # a detail that was only named gets a narrower question
+                return BotReply("ask", FOLLOW_UPS[ranked[0]] if lang == "en" and ranked[0] in mentioned else questions[ranked[0]], "expert_pattern")
 
         hits = self.search.search(text, vector, crop, TRUSTED) if self.search and crop else []
         hits = [h for h in hits if h["similarity"] >= self.passage_floor]

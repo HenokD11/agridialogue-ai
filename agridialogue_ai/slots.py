@@ -50,13 +50,44 @@ def find_slots(text: str) -> set[str]:
 
 
 def known_slots(text: str) -> set[str]:
-    """Details the farmer has given. Naming a topic ("should I sell?") does not count as giving the detail."""
+    """Version 0.1.0 rule, kept for comparison: for most details, naming the topic counts as giving it. See answered_slots and details.py."""
     found = find_slots(text)
     if not re.search(r"\d|\boffer", text or "", re.I):
         found.discard("market")
     if not re.search(r"\d|\b(applied|used|put|added)\b", text or "", re.I):
         found.discard("fertilizer")
     return found
+
+
+# Plain facts that settle a detail without a model. Word lists cannot tell "named" from "answered" for the other details.
+_MONTH = r"(january|february|march|april|may|june|july|august|september|october|november|december)"
+FACTS = {
+    "crop_stage": rf"\b(planted|sowed|sown)\b[^.!?\n]*(\d+|\b(one|two|three|four|five|six))\s+(days?|weeks?|months?)\s+ago|\b(planted|sowed|sown)\b[^.!?\n]*\b(in|on|early|late|mid)\b[^.!?\n]*\b{_MONTH}\b",
+    "market": r"\d[\d,. ]*birr\b[^.!?\n]*\b(quintal|kg|kilo|teff|tef|wheat|maize|barley|sorghum|beans?)\b|\boffer\w*[^.!?\n]*\d",
+    "location": r"\b[A-Z][a-z]+ (woreda|kebele)\b",
+    "area": r"(\d+|\b(one|two|three|four|five|six|half an?|quarter))\s+(hectares?|ha|timad)\b",
+}
+FACTS = {name: re.compile(p, 0 if name == "location" else re.I) for name, p in FACTS.items()}
+# Asked when the farmer has named the detail but not given it.
+FOLLOW_UPS = {
+    "crop_stage": "How many weeks ago did you plant, and what does the crop look like now?",
+    "variety": "What is the name of the variety, and where did the seed come from?",
+    "fertilizer": "Which fertilizer or manure did you use on this plot, how much, and when?",
+    "soil": "What colour is the soil, and does water stand on it after rain?",
+    "rainfall": "When did it last rain on this plot, and has there been too little or too much this season?",
+    "field_history": "Which crop was on this plot last season, and how did it do?",
+    "symptom": "Which part of the plant shows the problem, when did it start, and is it in patches or across the whole field?",
+    "management": "How many times did you plough and weed this plot, and did you sow in rows or broadcast?",
+    "resources": "How much cash and labour can you spare for this now?",
+    "market": "What price are you offered now, and can you store the crop safely?",
+    "location": "Which woreda and kebele is the plot in?",
+    "area": "How many timad or hectares is the plot?",
+}
+
+
+def answered_slots(text: str) -> set[str]:
+    """Details given as a plain fact, such as an area or a price. Used alone when the local model is not available."""
+    return {name for name, pattern in FACTS.items() if pattern.search(text or "")}
 
 
 def find_crops(text: str) -> list[str]:

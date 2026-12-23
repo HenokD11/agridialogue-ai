@@ -49,6 +49,26 @@ Ranges are 95% intervals from resampling scenarios.
 
 Likely reasons for the gap, not tested: many training questions share a writing style that bench dialogues do not, and the bench is small.
 
+### Question planner fix, 2026-12-23 (after the bench run)
+
+The rows above and the bench used a planner that treated a detail as known once the farmer named it. In 309 of the 605 interviews that made a match impossible. Now only details the farmer has *answered* are skipped. Gemma decides, or a few plain facts (area, planting date, price, woreda) if it is unavailable.
+
+| First question matches, same interviews and folds | Old rule | New rule |
+|---|---|---|
+| Planner | 23% (17 to 29) | **55%** (48 to 62) |
+| Same order every time | 14% | 24% |
+| Simple rule: ask about a mentioned detail, commonest first | not run | 58% (51 to 65) |
+| Planner, only on the 296 interviews the old rule could match | 37% | 42% |
+| Planner, seeing only the farmer's own words (45 interviews) | 13% | 38% (22 to 54) |
+| Simple rule, same 45 interviews | not run | 38% |
+
+- **The gain comes from the rule, not from the trained model.** The simple rule does as well as the model.
+- The gain on the 296 interviews could be chance (+5 points, -3 to +13).
+- A match means the same topic, not the same question or a useful one. An agronomist has not judged the questions.
+- **Not run on the bench.** The bench figures above are for the old rule.
+
+Totals: `planner_rule_results.json`. Code: `experiments/planner_rule.py`.
+
 ## Safety
 
 Two sets of invented messages, written by separate AI agents that had not seen the rules.

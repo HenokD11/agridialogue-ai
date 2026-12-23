@@ -10,7 +10,7 @@ from .data import field_conversations, opener, questions, read_csv, read_studio,
 from .embed import Embedder
 from .improved import EmbeddingRouter, HybridSearch, LearnedPlanner
 from .knowledge import Document, split_passages
-from .slots import find_slots, known_slots
+from .slots import find_slots
 
 MODEL = "multilingual-e5-large-instruct"
 
@@ -40,7 +40,7 @@ def build(release: Path, private: Path, embedder: Embedder | None = None, **opti
                 before.append(said)
         if find_slots(first):
             brief = scenarios[sid]["text"]
-            rows.append((f["decision_type"], f["crop"], known_slots(brief) | known_slots(" ".join(before)), sid, find_slots(first)))
+            rows.append((f["decision_type"], f["crop"], find_slots(brief + "\n" + " ".join(before)), sid, find_slots(first)))
     ids = sorted({r[3] for r in rows})
     vector = dict(zip(ids, embed([scenarios[i]["text"] for i in ids], query=True)))
     planner = LearnedPlanner().fit([r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows], [vector[r[3]] for r in rows], [r[4] for r in rows])

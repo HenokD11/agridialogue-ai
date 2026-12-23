@@ -11,6 +11,7 @@ AI/ML analytics module for AgriDialogue, built from expert and farmer Q&A on tef
 | `bot_adapter.py` | One function for the bot: message in; ask, answer, rate, fixed message or escalate out |
 | `safety.py`, `screen.py` | Fixed rules in English and Amharic, then a local model that can only add caution |
 | `improved.py` | Decision type, first question to ask, and search |
+| `details.py` | A local model reads which details the farmer has already answered. Optional |
 | `hafas.py` | Fertilizer rates: HaFAS for teff, wheat and sorghum, DST for maize |
 | `knowledge.py`, `drafting.py` | Openly licensed passages, and drafts whose every claim is checked |
 | `roles.py`, `tele_bot_roles.py` | Five roles, consent, and the match with the live bot's roles |

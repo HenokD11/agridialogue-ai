@@ -1,0 +1,658 @@
+{
+ "interviews": 605,
+ "scenarios": 140,
+ "old rule: planner": {
+  "first_question": {
+   "mean": 0.23,
+   "ci95_t": [
+    0.169,
+    0.292
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.345,
+   "ci95_t": [
+    0.276,
+    0.415
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.302,
+   "ci95_t": [
+    0.237,
+    0.368
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 309,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.371,
+   "ci95_t": [
+    0.287,
+    0.455
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.007,
+   "ci95_t": [
+    -0.007,
+    0.021
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "old rule: same order every time": {
+  "first_question": {
+   "mean": 0.139,
+   "ci95_t": [
+    0.088,
+    0.19
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.235,
+   "ci95_t": [
+    0.175,
+    0.295
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.187,
+   "ci95_t": [
+    0.13,
+    0.244
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 309,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.212,
+   "ci95_t": [
+    0.142,
+    0.282
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "new rule, plain facts only: planner": {
+  "first_question": {
+   "mean": 0.559,
+   "ci95_t": [
+    0.49,
+    0.629
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.731,
+   "ci95_t": [
+    0.673,
+    0.789
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.651,
+   "ci95_t": [
+    0.585,
+    0.716
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 0,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.422,
+   "ci95_t": [
+    0.337,
+    0.506
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.652,
+   "ci95_t": [
+    0.556,
+    0.749
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.024,
+   "ci95_t": [
+    -0.001,
+    0.048
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "new rule, plain facts only: same order every time": {
+  "first_question": {
+   "mean": 0.235,
+   "ci95_t": [
+    0.172,
+    0.298
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.513,
+   "ci95_t": [
+    0.442,
+    0.585
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.293,
+   "ci95_t": [
+    0.224,
+    0.361
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 0,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.244,
+   "ci95_t": [
+    0.17,
+    0.317
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.18,
+   "ci95_t": [
+    0.1,
+    0.26
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "nothing skipped: planner": {
+  "first_question": {
+   "mean": 0.559,
+   "ci95_t": [
+    0.49,
+    0.629
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.731,
+   "ci95_t": [
+    0.673,
+    0.789
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.651,
+   "ci95_t": [
+    0.585,
+    0.716
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 0,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.422,
+   "ci95_t": [
+    0.337,
+    0.506
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.652,
+   "ci95_t": [
+    0.556,
+    0.749
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.024,
+   "ci95_t": [
+    -0.001,
+    0.048
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "new rule, with Gemma: planner": {
+  "first_question": {
+   "mean": 0.55,
+   "ci95_t": [
+    0.48,
+    0.62
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.722,
+   "ci95_t": [
+    0.662,
+    0.781
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.64,
+   "ci95_t": [
+    0.573,
+    0.706
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 12,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.422,
+   "ci95_t": [
+    0.337,
+    0.506
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.637,
+   "ci95_t": [
+    0.54,
+    0.735
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "new rule, with Gemma: planner, no checklist": {
+  "first_question": {
+   "mean": 0.577,
+   "ci95_t": [
+    0.508,
+    0.646
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.78,
+   "ci95_t": [
+    0.726,
+    0.834
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.657,
+   "ci95_t": [
+    0.591,
+    0.723
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 12,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.444,
+   "ci95_t": [
+    0.36,
+    0.529
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.666,
+   "ci95_t": [
+    0.57,
+    0.762
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "new rule, with Gemma: same order every time": {
+  "first_question": {
+   "mean": 0.235,
+   "ci95_t": [
+    0.172,
+    0.298
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.507,
+   "ci95_t": [
+    0.435,
+    0.578
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.293,
+   "ci95_t": [
+    0.224,
+    0.361
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 12,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.244,
+   "ci95_t": [
+    0.17,
+    0.317
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.18,
+   "ci95_t": [
+    0.1,
+    0.26
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "simple check: ask about a mentioned detail, commonest first": {
+  "first_question": {
+   "mean": 0.583,
+   "ci95_t": [
+    0.514,
+    0.651
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "first_question_top3": {
+   "mean": 0.739,
+   "ci95_t": [
+    0.68,
+    0.798
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "in_first_three_expert_questions": {
+   "mean": 0.686,
+   "ci95_t": [
+    0.623,
+    0.75
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "can_never_match": 12,
+  "right_among_interviews_the_old_rule_could_match": {
+   "mean": 0.418,
+   "ci95_t": [
+    0.335,
+    0.502
+   ],
+   "groups": 110,
+   "n": 296
+  },
+  "right_among_interviews_the_old_rule_blocked": {
+   "mean": 0.723,
+   "ci95_t": [
+    0.635,
+    0.811
+   ],
+   "groups": 86,
+   "n": 309
+  },
+  "asks_what_gemma_says_is_answered": {
+   "mean": 0.0,
+   "ci95_t": [
+    0.0,
+    0.0
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "old rule: random choice": {
+  "mean": 0.059,
+  "ci95_t": [
+   0.051,
+   0.067
+  ],
+  "groups": 140,
+  "n": 605
+ },
+ "new rule: random choice": {
+  "mean": 0.104,
+  "ci95_t": [
+   0.098,
+   0.11
+  ],
+  "groups": 140,
+  "n": 605
+ },
+ "only the farmer's own words before the question": {
+  "interviews": 45,
+  "new rule: planner": {
+   "mean": 0.382,
+   "ci95_t": [
+    0.22,
+    0.544
+   ],
+   "groups": 36,
+   "n": 45
+  },
+  "old rule: planner": {
+   "mean": 0.125,
+   "ci95_t": [
+    0.015,
+    0.235
+   ],
+   "groups": 36,
+   "n": 45
+  },
+  "same order every time": {
+   "mean": 0.111,
+   "ci95_t": [
+    0.003,
+    0.219
+   ],
+   "groups": 36,
+   "n": 45
+  },
+  "simple check": {
+   "mean": 0.382,
+   "ci95_t": [
+    0.22,
+    0.544
+   ],
+   "groups": 36,
+   "n": 45
+  },
+  "new minus old": {
+   "mean": 0.257,
+   "ci95_t": [
+    0.106,
+    0.408
+   ],
+   "groups": 36,
+   "n": 45
+  },
+  "new minus same order": {
+   "mean": 0.271,
+   "ci95_t": [
+    0.102,
+    0.439
+   ],
+   "groups": 36,
+   "n": 45
+  }
+ },
+ "on the interviews the old rule could match, new minus old": {
+  "mean": 0.051,
+  "ci95_t": [
+   -0.028,
+   0.129
+  ],
+  "groups": 110,
+  "n": 296
+ },
+ "differences": {
+  "new rule, with Gemma: planner minus old rule: planner": {
+   "mean": 0.32,
+   "ci95_t": [
+    0.244,
+    0.396
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "new rule, with Gemma: planner minus simple check: ask about a mentioned detail, commonest first": {
+   "mean": -0.032,
+   "ci95_t": [
+    -0.077,
+    0.013
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "new rule, with Gemma: planner minus new rule, with Gemma: same order every time": {
+   "mean": 0.315,
+   "ci95_t": [
+    0.239,
+    0.391
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "new rule, with Gemma: planner, no checklist minus new rule, with Gemma: planner": {
+   "mean": 0.027,
+   "ci95_t": [
+    -0.01,
+    0.064
+   ],
+   "groups": 140,
+   "n": 605
+  },
+  "new rule, with Gemma: planner minus new rule, plain facts only: planner": {
+   "mean": -0.009,
+   "ci95_t": [
+    -0.024,
+    0.005
+   ],
+   "groups": 140,
+   "n": 605
+  }
+ },
+ "details the old rule blocked, as Gemma sees them": {
+  "missing": 167,
+  "mentioned": 239,
+  "answered": 11
+ },
+ "new rule against Gemma, answered details over all interviews": {
+  "both": 1,
+  "only_rule": 0,
+  "only_gemma": 61
+ }
+}

@@ -49,27 +49,28 @@ class EmbeddingRouter:
 
 
 class LearnedPlanner:
-    """Which detail does an expert ask about first, given the problem, the crop and what is already known?"""
+    """Which detail does an expert ask about first, given the problem, the crop and what the farmer has mentioned?"""
 
-    def _x(self, kinds, crops, known, vectors) -> np.ndarray:
+    def _x(self, kinds, crops, mentioned, vectors) -> np.ndarray:
         one = lambda values, names: np.array([[v == n for n in names] for v in values], float)
         return np.hstack([one(kinds, self.kinds), one(crops, self.crops),
-                          np.array([[s in k for s in SLOTS] for k in known], float), 3 * np.asarray(vectors)])
+                          np.array([[s in k for s in SLOTS] for k in mentioned], float), 3 * np.asarray(vectors)])
 
-    def fit(self, kinds, crops, known, vectors, asked) -> "LearnedPlanner":
+    def fit(self, kinds, crops, mentioned, vectors, asked) -> "LearnedPlanner":
         self.kinds, self.crops = sorted(set(kinds)), sorted(set(crops))
-        X, self.models = self._x(kinds, crops, known, vectors), {}
+        X, self.models = self._x(kinds, crops, mentioned, vectors), {}
         for s in SLOTS:
             y = np.array([s in a for a in asked])
             if y.sum() > 4:
                 self.models[s] = LogisticRegression(C=0.3, max_iter=1000).fit(X, y)
         return self
 
-    def rank(self, kind: str | None, crop: str | None, known: set[str], vector: np.ndarray) -> list[str]:
-        X = self._x([kind], [crop], [known], [vector])
+    def rank(self, kind: str | None, crop: str | None, mentioned: set[str], skip: set[str], vector: np.ndarray) -> list[str]:
+        """skip: details already answered or asked. A detail that was only mentioned stays in the list: experts often ask more about it."""
+        X = self._x([kind], [crop], [mentioned], [vector])
         score = {s: float(self.models[s].predict_proba(X)[0, 1]) if s in self.models else 0.0 for s in SLOTS}
         allowed = CHECKLIST.get(kind, SLOTS)
-        return sorted((s for s in SLOTS if s not in known and s in allowed), key=lambda s: -score[s])
+        return sorted((s for s in SLOTS if s not in skip and s in allowed), key=lambda s: -score[s])
 
 
 class BM25:

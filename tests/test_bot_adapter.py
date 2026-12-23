@@ -10,7 +10,7 @@ from agridialogue_ai.improved import SLOTS, EmbeddingRouter, HybridSearch, Learn
 from agridialogue_ai.knowledge import Document, split_passages
 from agridialogue_ai.roles import PERMISSIONS, AccessDenied, Role, User
 from agridialogue_ai.safety import MESSAGES
-from agridialogue_ai.slots import QUESTIONS
+from agridialogue_ai.slots import FOLLOW_UPS, QUESTIONS, answered_slots
 
 FARMER = User("f", Role.FARMER, consent=True)
 EXPERT = User("e", Role.EXPERT_REVIEWER, consent=True)
@@ -63,6 +63,36 @@ def test_question_fits_the_kind_of_problem(make):
         r = m.handle(text, FARMER, history)
         assert r.text not in {QUESTIONS["market"], QUESTIONS["resources"], QUESTIONS["area"]}
         history += [Turn("farmer", text), Turn("bot", r.text)]
+
+
+def test_a_named_detail_gets_a_narrower_question(make):
+    r = make().handle("My wheat leaves are yellow", FARMER)
+    assert (r.action, r.text) == ("ask", FOLLOW_UPS["symptom"])
+
+
+def test_an_answered_detail_is_not_asked_again(make):
+    m = make(details=lambda text: {"symptom"})
+    r = m.handle("My wheat leaves are yellow in patches on the lower leaves since last week", FARMER)
+    assert r.action == "ask" and r.text not in {FOLLOW_UPS["symptom"], QUESTIONS["symptom"]}
+
+
+def test_a_follow_up_is_not_repeated(make):
+    m = make()
+    first = m.handle("My wheat leaves are yellow", FARMER)
+    r = m.handle("The lower leaves", FARMER, [Turn("farmer", "My wheat leaves are yellow"), Turn("bot", first.text)])
+    assert r.text not in {FOLLOW_UPS["symptom"], QUESTIONS["symptom"]}
+
+
+def test_detail_reader_failure_still_gets_a_question(make):
+    assert make(details=lambda text: 1 / 0).handle("My wheat leaves are yellow", FARMER).action == "ask"
+
+
+@pytest.mark.parametrize("text,given", [
+    ("I have 2 timad of teff", {"area"}), ("I planted three weeks ago", {"crop_stage"}), ("I planted my teff in July", {"crop_stage"}),
+    ("A trader offers 5000 birr for my teff", {"market"}), ("Should I sell my teff now?", set()), ("I don't know whether to buy fertilizer", set()),
+    ("My wheat leaves are yellow", set()), ("I planted my wheat and it may rain", set()), ("It costs 300 birr for labour", set()), ("", set())])
+def test_only_plain_facts_count_as_answered(text, given):
+    assert answered_slots(text) == given
 
 
 DETAILS = ["How do I store my wheat grain dry?", "a", "b", "c"]

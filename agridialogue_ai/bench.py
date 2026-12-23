@@ -84,7 +84,7 @@ def score(release: Path, bench: Path, module: AdvisoryModule, encode, workers: i
         asked = find_slots(first_question(own[d["dialogue_id"]]) or "")
         if asked:
             known = known_slots(text)
-            now, before = module.planner.rank(new["best_guess"], new["crop"], known, v), old.planner.rank(was["decision_type"], known)
+            now, before = module.planner.rank(new["best_guess"], new["crop"], find_slots(text), module.answered(text), v), old.planner.rank(was["decision_type"], known)
             fixed = [s for s in order if s not in known]
             for name, ranked in (("now", now), ("0.1.0", before), ("baseline", fixed)):
                 m[f"first_question.{name}"], m[f"top3_questions.{name}"] = bool(set(ranked[:1]) & asked), bool(set(ranked[:3]) & asked)

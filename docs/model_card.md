@@ -37,6 +37,8 @@ See `evaluation_report.md`. In short, on 65 expert dialogues:
 - first question matches the expert's 26% (0.1.0: 31%; simple baseline: 21%)
 - search 41% (0.1.0: 33%; simple baseline: 20%)
 
+The planner was changed after this run. In cross-validation it went from 23% to 55%, but a simple rule reaches 58%. The new version has not been run on the bench.
+
 **The router and planner gains seen in cross-validation did not appear on the bench.**
 
 ## Limits
