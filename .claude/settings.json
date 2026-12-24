@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scripts/verify.sh)",
+      "Bash(scripts/verify.sh real)",
+      "Bash(scripts/verify.sh public)"
+    ],
+    "deny": [
+      "Read(~/Henok/agridialogue/data/**)",
+      "Read(~/Henok/agridialogue/private_artifacts/**/*.csv)",
+      "Read(~/Henok/agridialogue/private_artifacts/**/*_outputs.json)",
+      "Read(~/Henok/agridialogue/private_artifacts/sets.json)",
+      "Read(~/Henok/agridialogue/private_artifacts/full/*.json)",
+      "Read(~/Henok/agridialogue/private_artifacts/practice_bench/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/api.env)",
+      "Read(**/serve.env)"
+    ]
+  }
+}
