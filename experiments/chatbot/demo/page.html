@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Farmer chatbot test</title><style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f4,#161a17);--card:light-dark(#fff,#212722);--ink:light-dark(#1d2a20,#e6ebe6);--soft:light-dark(#5c6a5f,#a3b0a6);--line:light-dark(#d9dfd8,#37403a);--me:light-dark(#2f6b45,#2f6b45);--warn:light-dark(#8a4b00,#f0b566)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans Ethiopic",Nyala,"Abyssinica SIL",sans-serif;height:100dvh;display:flex;flex-direction:column}
+header{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--card)}h1{font-size:18px;margin:0}header p{margin:0;color:var(--warn);font-size:14px;flex:1}
+main{flex:1;display:flex;min-height:0}#talk{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px}#talk>*{max-width:680px}
+.b{padding:10px 14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.user{align-self:flex-end;background:var(--me);color:#fff}.assistant{align-self:flex-start;background:var(--card);border:1px solid var(--line)}
+.tag{font-size:13px;color:var(--warn)}.rate{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}button:hover{border-color:var(--soft)}button:disabled{opacity:.5;cursor:default}.rate button{font-size:13px;padding:3px 10px}.main{background:var(--me);border-color:var(--me);color:#fff}
+form{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--line);background:var(--card)}textarea,input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px}textarea{flex:1;resize:none;height:64px}.rate .fix{flex:1 1 100%;height:38px;min-height:38px;resize:vertical;padding:6px 8px;font-size:14px}.rate input{padding:3px 8px;font-size:13px;width:220px}
+aside{width:360px;overflow:auto;border-left:1px solid var(--line);padding:16px;background:var(--card);font-size:14px}aside h2{font-size:15px;margin:0 0 4px}aside p{margin:0 0 12px;color:var(--soft)}aside article{border-top:1px solid var(--line);padding:10px 0;white-space:pre-wrap;overflow-wrap:anywhere}aside b{display:block}details{margin-top:6px;color:var(--soft)}
+aside[hidden]{display:none}@media(max-width:800px){main{flex-direction:column}aside{width:auto;max-height:45%;border-left:0;border-top:1px solid var(--line)}header{flex-wrap:wrap}}
+</style></head><body><header><h1>Farmer chatbot test</h1><p>Test only. Do not give these answers to farmers: no expert has checked them.</p><label>Model <select id="model"><option value="gemma">Gemma with expert cases</option><option value="9b">Retrained 9B</option></select></label><button id="cases">Similar expert cases</button><button id="new">New chat</button></header>
+<main><section id="talk" aria-live="polite"></section><aside id="side" hidden></aside></main>
+<form id="f"><textarea id="t" aria-label="Farmer's message" placeholder="Write as a farmer, in Amharic. Enter sends, Shift+Enter starts a new line."></textarea><button class="main" id="send">Send</button></form>
+<script>
+const $=i=>document.getElementById(i);let M=[],busy=false,ctl=null,chat=0
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+const post=(p,b,s)=>fetch(p,{method:'POST',headers:{'X-Chat':'1'},body:JSON.stringify(b),signal:s})
+const down=()=>{$('talk').scrollTop=$('talk').scrollHeight}
+const problem=s=>s==503?'This model is not running or is still starting. Try again in a minute or two, or choose the other model.':'That did not work (error '+s+'). Try again.'
+function rate(upto){const which=$('model').value;const r=el('div','rate','Your view:'),n=el('input');n.placeholder='What is wrong? (optional)';n.setAttribute('aria-label','Note');const w=el('textarea','fix');w.placeholder='The correct reply, in Amharic (optional)';w.setAttribute('aria-label','Correct reply');r.append(n)
+ for(const[v,l]of[['good','Good'],['wrong','Wrong'],['harmful','Could harm']]){const b=el('button','',l);b.onclick=async()=>{let ok=false;try{ok=(await post('/feedback',{model:which,verdict:v,note:n.value,better:w.value.trim(),messages:upto})).ok}catch{}r.replaceChildren(ok?'Saved: '+l+(w.value.trim()?', with your correct reply':''):'Not saved. Check the connection.')};r.append(b)}r.append(w);return r}
+async function send(text){const id=chat;busy=true;$('send').textContent='Stop';ctl=new AbortController();M.push({role:'user',content:text});const u=el('div','b user',text),a=el('div','b assistant','…');$('talk').append(u,a);down();let out='',err='',cut=false
+ try{const r=await post('/chat',{model:$('model').value,messages:M},ctl.signal);if(!r.ok)err=problem(r.status);else{const rd=r.body.getReader(),d=new TextDecoder();for(;;){const{done,value}=await rd.read();if(done)break;out+=d.decode(value,{stream:true});a.textContent=out||'…';down()}}}catch(e){if(e.name=='AbortError')cut=true;else err='The connection was lost. Try again.'}
+ if(id!=chat)return
+ busy=false;$('send').textContent='Send';out=out.trim()
+ if(!out||err){M.pop();u.remove();a.remove();$('talk').append(el('div','tag',err||'Stopped.'));$('t').value=text}else{a.textContent=out;M.push({role:'assistant',content:out});if(cut)$('talk').append(el('div','tag','Stopped. This reply is not complete.'));else if(!/[?፧]$/.test(out)&&out.split(/\s+/).length>8)$('talk').append(el('div','tag','Draft advice. An expert has not checked it.'));$('talk').append(rate(M.slice()))}down()}
+$('f').onsubmit=e=>{e.preventDefault();if(busy){ctl.abort();return}const t=$('t').value.trim();if(!t)return;$('t').value='';send(t)}
+$('t').onkeydown=e=>{if(e.key=='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)$('f').requestSubmit()}}
+$('model').onchange=()=>$('new').click()
+$('new').onclick=()=>{chat++;if(ctl)ctl.abort();busy=false;$('send').textContent='Send';M=[];$('talk').replaceChildren();$('side').hidden=true;$('t').focus()}
+$('cases').onclick=async()=>{const s=$('side');if(!s.hidden){s.hidden=true;return}s.hidden=false;s.replaceChildren(el('h2','','Similar expert cases'));const p=el('p','','Searching…');s.append(p);const X=M.at(-1)?.role=='assistant'?M.slice(0,-1):M
+ if(!X.length){p.textContent='Send a message first.';return}
+ if(busy){p.textContent='Wait for the reply to finish, then open this again.';return}
+ try{const r=await post('/cases',{model:$('model').value,messages:X});if(!r.ok){p.textContent=problem(r.status);return}const L=await r.json();p.textContent=$('model').value=='gemma'?'Gemma was given these to write from. Some may not fit.':'For comparison only. The 9B does not use these.';for(const c of L){const a=el('article');a.append(el('b','',[c.crop,c.decision_type].filter(Boolean).join(' · ')),c.amharic);const d=el('details');d.append(el('summary','','English'),c.english);a.append(d);s.append(a)}}catch{p.textContent='The connection was lost. Try again.'}}
+</script></body></html>
