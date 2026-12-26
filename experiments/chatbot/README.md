@@ -6,7 +6,7 @@ No data, model weights or outputs are here. The scripts read private tables that
 
 | Step | Script | What it does |
 |---|---|---|
-| 1 | `data/build_cases.py` | Links each conversation to its debrief and splits cases by scenario |
+| 1 | `cases/build_cases.py` | Links each conversation to its debrief and splits cases by scenario |
 | 2 | `chat/make_chats.py`, `check_chats.py`, `build_sft.py` | A local Gemma 26B rewrites each case as a chat; chats that break a rule are left out |
 | 3 | `clean/label.py`, `clean/build.py` | Takes out questions that copy the farmer or ask for the advice, and adds small talk |
 | 4 | `train/train_chat.py` | QLoRA fine-tuning on one or more GPUs |
