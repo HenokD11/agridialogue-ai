@@ -1,6 +1,6 @@
 """Find expert debriefs that resemble a farmer's case. Local only. Index = usable debriefs of training cases (never test or progress-check cases). Private: farmer text.
-search.py build | search.py eval   (prints counts only)"""
-import collections, json, math, os, re, sys, unicodedata
+search.py build [MODEL] | search.py eval   (prints counts only)"""
+import collections, json, math, os, sys, unicodedata
 import numpy as np, torch
 os.umask(0o077); P = os.environ["AGRI_PRIVATE"] + "/"; T = P + "textllm/"; TASK = "Given an Ethiopian farmer's description of a farm problem, retrieve the expert's summary of a similar case"
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
@@ -46,8 +46,8 @@ class Search:
     def __call__(s, q, k=3): v = s.V @ s.e([q], True)[0]; r = boost(rrf(v, s.b(grams(q))), q, s.D); return [dict(s.D[i], similarity=round(float(v[i]), 3)) for i in np.argsort(-r)[:k]]
 if __name__ == "__main__":
     if sys.argv[1] == "build":
-        D = load({"train"}); V = Enc(sys.argv[2])([d["amharic"] for d in D]); np.save(T + "rag/index.npy", V); f = open(T + "rag/index.jsonl", "w", encoding="utf-8"); [f.write(json.dumps(d, ensure_ascii=False) + "\n") for d in D]; f.close(); print("debriefs in the index", len(D), V.shape)
-        S = Search(); O = {}; hit = []
+        name = sys.argv[2] if len(sys.argv) > 2 else "multilingual-e5-large-instruct"; os.makedirs(T + "rag", exist_ok=True); D = load({"train"}); V = Enc(name)([d["amharic"] for d in D]); np.save(T + "rag/index.npy", V); f = open(T + "rag/index.jsonl", "w", encoding="utf-8"); [f.write(json.dumps(d, ensure_ascii=False) + "\n") for d in D]; f.close(); print("debriefs in the index", len(D), V.shape)
+        S = Search(name); O = {}; hit = []
         C = {c["case_id"]: c for c in map(json.loads, open(T + "master/cases.jsonl", encoding="utf-8"))}
         for l in open(T + "chat/sft/full/val.jsonl", encoding="utf-8"):
             r = json.loads(l); q = " ".join(m["content"] for m in r["messages"] if m["role"] == "user"); F = S(q); c = C[r["case_id"]]; O[r["case_id"]] = [" ".join(d["amharic"].split()[:130]) for d in F]; hit += [(d["crop"] == c["crop"], d["crop"] == c["crop"] and d["decision_type"] == c["decision_type"]) for d in F]

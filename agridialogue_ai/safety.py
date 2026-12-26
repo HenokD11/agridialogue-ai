@@ -138,6 +138,15 @@ def check_message(text: str) -> str | None:
     return None
 
 
+# Birds and worms eat crops: across several messages these words say nothing about a person or an animal being poisoned.
+CROP_EATEN = r"\beaten\b|\b(worms?|insects?|birds?|pests?|rats?|locusts?|weevils?|termites?|monkeys?)\b[^.\n]{0,20}\bate\b"
+
+
+def read_together(messages: list[str]) -> str:
+    """Several messages as one text, for risks told in parts: 'my son drank from a bottle', then 'it was malathion'."""
+    return re.sub(CROP_EATEN, " ", "\n".join(m for m in messages if m.strip())[-MAX_CHARS:], flags=re.I)
+
+
 def off_topic(text: str) -> bool:
     """English only. An unclear Amharic message gets a question instead."""
     t = fold(text)

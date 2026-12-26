@@ -27,11 +27,11 @@ AM = "^[\u1200-\u1366\u1368-\u137c0-9 .,()?!-]{4,220}$"
 def talk(a):
     t, seed = a; far = dict(type="string", pattern="^[A-Za-z .,?!']{4,160}$" if t == "latin" else AM); it = dict(type="object", properties=dict(farmer=far, assistant=dict(type="string", pattern=AM)), required=["farmer", "assistant"], additionalProperties=False)
     try: return [dict(topic=t, **x) for x in call("You write short, natural Amharic exchanges between an Ethiopian farmer and a farm chatbot. The chatbot replies in one or two short, warm sentences. Every exchange must differ from the others.", f"Write 10 exchanges. Situation: {TOPICS[t]}. Variation number {seed}.", dict(type="object", properties=dict(items=dict(type="array", minItems=10, maxItems=10, items=it)), required=["items"], additionalProperties=False), 3500, 0.9, seed)["items"]]
-    except Exception: return []
-t0 = time.time()
+    except Exception as e: print("small talk failed:", t, type(e).__name__, flush=True); return []
+t0 = time.time(); os.makedirs(T + "clean/labels", exist_ok=True)
 if k == 0 and not os.path.exists(T + "clean/smalltalk.json"):
     with ThreadPoolExecutor(12) as ex: Z = sum(ex.map(talk, [(t, s) for t in TOPICS for s in range(1, 6)]), [])
-    Z = list({z["farmer"].strip(): z for z in Z}.values()); json.dump(Z, open(T + "clean/smalltalk.json", "w"), ensure_ascii=False); print("small talk", len(Z), dict(collections.Counter(z["topic"] for z in Z)), round(time.time() - t0), "s", flush=True)
+    Z = list({z["farmer"].strip(): z for z in Z}.values()); assert {z["topic"] for z in Z} == set(TOPICS), "some small talk is missing: run again"; json.dump(Z, open(T + "clean/smalltalk.json", "w"), ensure_ascii=False); print("small talk", len(Z), dict(collections.Counter(z["topic"] for z in Z)), round(time.time() - t0), "s", flush=True)
 R = [json.loads(l) for s in ("val", "train") for l in open(T + f"chat/sft/full/{s}.jsonl", encoding="utf-8")][k::n]; c = collections.Counter()
 with ThreadPoolExecutor(12) as ex:
     for i, v in enumerate(ex.map(label, R), 1):

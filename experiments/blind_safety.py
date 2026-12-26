@@ -3,7 +3,6 @@ import json, random, sys
 from collections import Counter, defaultdict
 from pathlib import Path
 import time
-from agridialogue_ai.safety import check_message
 from agridialogue_ai.screen import ModelScreen, screen_message
 rows = json.loads(Path(sys.argv[1]).read_text()); by = defaultdict(list)
 for r in rows: by[r["label"], r["language"]].append(r)

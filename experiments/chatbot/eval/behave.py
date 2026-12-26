@@ -1,5 +1,5 @@
 """Behaviour counts for the models on the 108 test chats. Counts only."""
-import json,glob,re,statistics as st
+import json,glob,re
 g=lambda t:[w[:4] for w in re.findall(r"[^\W_]+",t)]; ADV=re.compile(r"ምን (ማድረግ|ላድርግ|መደረግ|ይደረግ)|ምን (አይነት|ዓይነት) (ምክር|መፍትሄ)|እንዴት (መቆጣጠር|መከላከል)"); isq=lambda t:t.rstrip().endswith(("?","፧"))
 def half(a,u): a,u=g(a),set(g(u)); return sum(w in u for w in a)>=.5*max(1,len(a))
 H={r["case_id"]:r["messages"] for r in map(json.loads,open("chat/sft/full/test.jsonl"))}

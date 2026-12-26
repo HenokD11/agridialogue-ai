@@ -1,4 +1,5 @@
-import collections, glob, json, statistics as st, sys
+"""Counts for folders of written chats. check_chats.py FOLDER [FOLDER ...]"""
+import collections, glob, json, os, statistics as st, sys
 for d in sys.argv[1:]:
     X = [json.load(open(p)) for p in glob.glob(os.environ["AGRI_PRIVATE"] + "/textllm/chat/" + d + "/*.json")]
     for k in ("pair", "conversation", "debrief"):

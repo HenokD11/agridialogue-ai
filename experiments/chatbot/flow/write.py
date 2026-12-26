@@ -77,7 +77,7 @@ def one(r):
         if not best or "error" in best or len(bad) < len(best["problems"]): best = new
         if not bad or bad == ["not usable"]: break
         note = "\n\nYour last version was refused for: " + "; ".join(bad) + ". Write a better one."
-    if "error" in best: return "failed " + best["error"]
+    if "error" in best: os.remove(f"{CL}/{h[:16]}"); return "failed " + best["error"]  # so that a later run can try it again
     json.dump(dict(id=r["case_id"], split=r["split"], shape=shape, seconds=round(time.time() - t0, 1), **best), open(p + ".tmp", "w"), ensure_ascii=False); os.replace(p + ".tmp", p); return "clean" if not best["problems"] else "refused"
 R = [r for r in map(json.loads, open(T + "master/cases.jsonl", encoding="utf-8")) if r["split"] in ("train", "val")]; R.sort(key=lambda r: hashlib.sha1(("flow:" + r["case_id"]).encode()).hexdigest()); R = [r for r in R if r["split"] == "val"] + [r for r in R if r["split"] == "train"] if not a.pilot else [r for r in R if r["split"] == "train"][:a.pilot]; c = collections.Counter(); t0 = time.time()
 with ThreadPoolExecutor(a.workers) as ex:

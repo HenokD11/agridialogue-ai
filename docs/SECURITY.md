@@ -11,7 +11,7 @@
 
 | Threat | Protection | Checked by |
 |---|---|---|
-| Poisoning or self-harm message missed | Fixed rules, then a local safety model; urgent help message and a person alerted | `test_safety.py`, `scripts/verify_real.py` |
+| Poisoning or self-harm message missed, also when told over several messages | Fixed rules, then a local safety model; urgent help message and a person alerted | `test_safety.py`, `test_bot_adapter.py`, `scripts/verify_real.py` |
 | A model gives a fertilizer rate or pesticide advice | Rates only from HaFAS or DST; pesticides and unknown products go to an expert | `test_safety.py`, `test_bot_adapter.py` |
 | An unapproved draft reaches a farmer | Drafts go only in `for_expert` | `test_bot_adapter.py` |
 | Farmer text leaves the server through code, a commit or an AI agent | Local models only; data kept outside the repository; agents blocked from opening the main text files | `test_no_data.py`, `leak_check.py`, `.claude/settings.json` |

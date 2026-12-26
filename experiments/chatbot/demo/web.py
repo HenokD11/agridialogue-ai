@@ -19,10 +19,12 @@ class H(BaseHTTPRequestHandler):
         if not 0 < n < 400000: return s.out(400)
         b = s.rfile.read(n)
         if s.path == "/feedback":
-            r = json.loads(b); r = {k: r.get(k) for k in ("model", "verdict", "note", "better", "messages")}; f = open(D + "feedback.jsonl", "a", encoding="utf-8"); f.write(json.dumps(dict(time=datetime.datetime.now().isoformat(timespec="seconds"), **r), ensure_ascii=False) + "\n"); f.close(); return s.out(200, b"saved")
+            try: r = json.loads(b); r = {k: r.get(k) for k in ("model", "verdict", "note", "better", "messages")}
+            except (ValueError, AttributeError): return s.out(400)
+            f = open(D + "feedback.jsonl", "a", encoding="utf-8"); f.write(json.dumps(dict(time=datetime.datetime.now().isoformat(timespec="seconds"), **r), ensure_ascii=False) + "\n"); f.close(); return s.out(200, b"saved")
         if s.path not in ("/chat", "/cases"): return s.out(404)
         try: J = json.loads(b); F = ("address_gemma", "address") if J.get("model") == "gemma" else ("address", "address_gemma")
-        except ValueError: return s.out(400)
+        except (ValueError, AttributeError): return s.out(400)
         if s.path == "/chat": F = F[:1]
         f = next((D + x for x in F if os.path.exists(D + x)), D + F[0])
         try: a, p = open(f).read().split(":"); c = http.client.HTTPConnection(a, int(p), timeout=180); c.request("POST", s.path, b, {"X-Key": KEY}); r = c.getresponse()

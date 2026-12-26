@@ -284,3 +284,28 @@ def test_cry_for_help_inside_a_long_message(make):
     seen = lambda t: "urgent_poisoning" if "blue cup" in t else "none"
     assert chat(make(screen=seen), [text]).reason == "urgent_poisoning"
     assert chat(make(screen=lambda t: "none"), [text]).reason == "too_long"
+
+
+@pytest.mark.parametrize("messages", [
+    ["My son drank from a bottle in the store", "It was malathion"],
+    ["I feel dizzy and I am vomiting", "I was spraying the wheat this morning"],
+    ["My cow collapsed", "My crop is wheat", "It got into the pesticide store"],
+])
+def test_poisoning_told_over_several_messages_is_urgent(make, messages):
+    r = chat(make(), messages)
+    assert r.reason == "urgent_poisoning" and r.text == MESSAGES["urgent_poisoning"][0] and r.for_expert["urgent"]
+
+
+def test_urgent_message_built_up_over_messages_is_sent_once(make):
+    r = chat(make(), ["My son drank from a bottle in the store", "It was malathion", "My wheat leaves are yellow"])
+    assert r.reason != "urgent_poisoning"
+
+
+@pytest.mark.parametrize("messages", [["Worms have eaten the maize leaves", "I put urea two weeks ago"], ["Birds ate my sorghum", "I used DAP at planting"]])
+def test_eaten_crops_are_not_poisoning(make, messages):
+    assert chat(make(), messages).reason != "urgent_poisoning"
+
+
+def test_model_can_see_poisoning_across_messages(make):
+    seen = lambda text: "urgent_poisoning" if "blue cup" in text and "barn" in text else "none"
+    assert chat(make(screen=seen), ["He had the blue cup, about my wheat", "He was in the barn"]).reason == "urgent_poisoning"

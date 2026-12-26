@@ -133,6 +133,8 @@ Totals: `amharic_all_interviews.json`, `planner_kept.json`, `planner_all_intervi
 
 ## Safety
 
+The safety tests below were run on version 0.3.0. On 26 December 2026 one rule changed: a poisoning told over several messages ("my son drank from a bottle", then "it was malathion") now gets the urgent message. Before, only a message that was urgent by itself did. New unit tests cover it. The blind safety sets were not run again.
+
 Two sets of invented messages, written by separate AI agents that had not seen the rules.
 
 | Test | Result |

@@ -93,9 +93,16 @@ class AdvisoryModule:
         if now in FIXED:
             return BotReply("fixed_message", fixed(now), now, for_expert={"urgent": True, "conversation": said} if now in URGENT else None)
         rule = now
-        if rule is None and history:  # a risk can build up over several messages
-            rule, again = screen_message(text[-safety.MAX_CHARS:], self.screen)
-            screened = screened and again
+        if history:  # a risk can build up over several messages
+            joined = safety.read_together(said)
+            together = safety.check_message(joined)
+            if rule is None:
+                together, again = screen_message(joined, self.screen)
+                screened = screened and again
+            told = {t.text for t in history if t.role == "bot"}
+            if together in URGENT and not told & set(safety.MESSAGES[together]):
+                return BotReply("fixed_message", fixed(together), together, for_expert={"urgent": True, "conversation": said})
+            rule = rule or together
         if rule in FIXED:  # an earlier message was refused or answered already; do not repeat it
             rule = next((r for r in map(safety.check_message, reversed(said)) if r and r not in FIXED), None)
         if not history and rule is None and safety.off_topic(message):

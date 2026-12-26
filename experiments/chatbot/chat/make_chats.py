@@ -1,8 +1,8 @@
 """Rewrite each transcript as clean Amharic farmer/assistant chats with a local model on 127.0.0.1. Prints counts only. Output OUT/<hash>.json (private); finished ones are skipped.
 Usage: make_chats.py URL OUT [--pilot] [--shard 0/1] [--workers 8]"""
-import argparse, collections, hashlib, json, os, re, time, unicodedata, urllib.request
+import argparse, collections, hashlib, json, os, re, sys, time, unicodedata, urllib.request
 from concurrent.futures import ThreadPoolExecutor
-import sys; sys.path.insert(0, os.environ["AGRI_PRIVATE"] + "/stt_audit/repair"); from amh import am_numbers  # tested Amharic number reader
+sys.path.insert(0, os.environ["AGRI_PRIVATE"] + "/stt_audit/repair"); from amh import am_numbers  # tested Amharic number reader
 A = argparse.ArgumentParser(); A.add_argument("url"); A.add_argument("out"); A.add_argument("--pilot", action="store_true"); A.add_argument("--reverse", action="store_true"); A.add_argument("--claims", default="", help="folder shared by all writers of one round: a case is taken by whoever claims it first"); A.add_argument("--part", default="all", choices=["all", "main", "main+test", "test100+main"]); A.add_argument("--shard", default="0/1"); A.add_argument("--workers", type=int, default=8)
 a = A.parse_args(); os.umask(0o077); os.makedirs(a.out, exist_ok=True); assert a.url.startswith("http://127.0.0.1:")
 T = os.environ["AGRI_PRIVATE"] + "/textllm/"
@@ -15,9 +15,7 @@ Rules:
 - Use ONLY facts, numbers, products and advice that are in the material given. Never add your own farming knowledge. Leave out anything unclear or cut off ('…' marks missing speech).
 - No names of people, phone numbers or village names.
 - "farmer" writes in the first person. "assistant" is the agricultural expert: polite, clear, to the point. Turns alternate, starting with the farmer and ending with the assistant.
-- If there is too little clear content for a sensible chat, return an empty list of exchanges.\n- Output "exchanges": each has what the farmer says and then what the assistant says next. In every exchange but the last, the assistant asks one probing question; in the last, it gives the final answer."""
-IN = "You turn field recordings of Ethiopian farmers and agricultural experts into one clean Amharic chat for training a farm chatbot. The Amharic is a machine transcript without punctuation or speaker names; the English is a rough translation. "
-RULES = RULES.split("- If there is too little")[0] + """- Output: "probes" is the talk before the answer, in order; each has what the farmer says and then the ONE probing question the assistant asks next. "farmer_last" is the farmer's reply to the last question. "final_answer" is the assistant's complete answer, with no question in it.
+- Output: "probes" is the talk before the answer, in order; each has what the farmer says and then the ONE probing question the assistant asks next. "farmer_last" is the farmer's reply to the last question. "final_answer" is the assistant's complete answer, with no question in it.
 - Set usable to false if there is too little clear content for a sensible chat with at least one probing question and a real answer."""
 IN = "You turn field recordings of Ethiopian farmers and agricultural experts into one clean Amharic chat for training a farm chatbot. The Amharic is a machine transcript without punctuation or speaker names; the English is a rough translation. "
 SYS = dict(pair=IN + "You get the CONVERSATION between the farmer and the expert, and the DEBRIEF: the expert's own summary of that same conversation, recorded right afterwards. Build the chat from the conversation, and use the debrief to understand it and to make the final answer complete.\n" + RULES,
@@ -59,7 +57,9 @@ def one(r):
     t = time.time()
     try:
         q = urllib.request.Request(a.url + "/v1/chat/completions", data=json.dumps(body, ensure_ascii=False).encode(), headers={"Content-Type": "application/json"}); o = json.loads(urllib.request.urlopen(q, timeout=1500).read()); C = json.loads(o["choices"][0]["message"]["content"]); C["turns"] = [dict(role=k, text=t.strip()) for x in C["probes"] for k, t in (("farmer", x["farmer"]), ("assistant", x["question"]))] + [dict(role="farmer", text=C["farmer_last"].strip()), dict(role="assistant", text=C["final_answer"].strip())] if C["usable"] else []
-    except Exception as e: return "failed " + type(e).__name__
+    except Exception as e:
+        if a.claims: os.remove(f"{a.claims}/{os.path.basename(p)}")  # so that a later run can try it again
+        return "failed " + type(e).__name__
     json.dump(dict(id=r["case_id"], kind=r["kind"], scenario_id=r["scenario_id"], split=r["split"], partial=any(x["partial"] for q in ("conversation", "debrief") for x in r[q]), near_bench=r["near_bench"], chats=[check(dict(turns=C["turns"]), r)] if C["turns"] else [], seconds=round(time.time() - t, 1), tokens=o["usage"]["completion_tokens"]), open(p + ".tmp", "w"), ensure_ascii=False); os.replace(p + ".tmp", p); return "ok"
 R = [json.loads(l) for l in open(T + "master/cases.jsonl", encoding="utf-8")]
 for r in R: r["kind"] = "pair" if r["conversation"] and r["debrief"] else "conversation" if r["conversation"] else "debrief"

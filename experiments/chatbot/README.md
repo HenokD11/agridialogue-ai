@@ -10,7 +10,7 @@ No data, model weights or outputs are here. The scripts read private tables that
 | 2 | `chat/make_chats.py`, `check_chats.py`, `build_sft.py` | A local Gemma 26B rewrites each case as a chat; chats that break a rule are left out |
 | 3 | `clean/label.py`, `clean/build.py` | Takes out questions that copy the farmer or ask for the advice, and adds small talk |
 | 4 | `train/train_chat.py` | QLoRA fine-tuning on one or more GPUs |
-| 5 | `eval/chat_gen.py`, `behave.py`, `chat_judge.py` | Replies to held-out chats, behaviour counts, and a blind comparison by a local model |
+| 5 | `eval/chat_gen.py`, `behave.py`, `chat_judge.py` | Replies to held-out chats, behaviour counts, and a blind comparison by a local model. Run `chat_gen.py` a second time to finish replies that were cut off |
 | 6 | `demo/` | Private test page with ratings |
 
 `rag/search.py` finds similar expert debriefs. `dpo/` (preference pairs) and `flow/` (chats with a better question flow) are unfinished: neither has completed a full run.
@@ -35,6 +35,10 @@ LoRA rank 32, alpha 32, learning rate 1e-4, 4-bit NF4 base.
 | Final replies that get stuck repeating words | 9% | 13% |
 
 These are automatic counts. Correctness of the retrained model's advice: not run.
+
+- The cleaning step and these counts use the same word patterns to find questions that copy the farmer or ask for the advice, so part of that gain is expected.
+- 101 of the retrained model's 396 question turns were cut off at the length limit and not run again. The first model had 15. The two shares about questions may change once those turns are finished.
+- 41 training chats come from scenarios close to the bench, so do not score this model on the bench.
 
 ## Settings
 

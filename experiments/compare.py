@@ -2,12 +2,9 @@
 import json, sys
 from pathlib import Path
 import numpy as np
-from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import GroupKFold, cross_val_predict
 from agridialogue_ai.improved import CHECKLIST
-from agridialogue_ai.planner import QuestionPlanner
 from agridialogue_ai.router import Router
 from agridialogue_ai.search import DialogueSearch
 from agridialogue_ai.slots import PATTERNS, find_slots, known_slots
@@ -89,7 +86,6 @@ def planner():
     R = {k: np.zeros(A.shape) for k in ("same order every time", "by decision type (0.1.0)", "by type, first question only", "by type and crop", "regression: type, crop, known", "regression: plus text before the question", "regression: plus scenario brief")}
     for k in range(5):
         tr, te = fold != k, np.where(fold == k)[0]
-        ex = lambda M, key: [(key[i], M[i]) for i in np.where(tr)[0]]
         def shrunk(M, key, strength=10.0):
             overall = M[tr].mean(0); res = np.zeros((len(te), len(names)))
             for r, i in enumerate(te):
@@ -143,7 +139,6 @@ def bm25(docs, queries, analyzer="word", ngram=(1, 1), k1=1.2, b=0.75):
 def search():
     z = lambda M: (M - M.mean(1, keepdims=True)) / (M.std(1, keepdims=True) + 1e-9)
     F, Q, P = S["field"], S["queries"], S["pairs"]
-    sims = {}
     rel = np.array([[q["id"] == d["scenario"] for d in F] for q in Q]); same_type = np.array([[q["label"] == d["label"] for d in F] for q in Q]); same_crop = np.array([[q["crop"] == d["crop"] for d in F] for q in Q])
     old = DialogueSearch().fit([{"id": str(i), "text": d["text"], "crop": d["crop"]} for i, d in enumerate(F)])
     base = np.full(rel.shape, -1e9)

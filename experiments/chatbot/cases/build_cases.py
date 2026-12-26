@@ -1,7 +1,7 @@
-"""Master set v2: exact case links from stt/recording_map.csv (no guessed pairs), several recordings of a case kept together, split by scenario, bench scenarios out.
+"""Build the table of cases. Links come from stt/recording_map.csv. Several recordings of a case stay together. Splits are by scenario. Cases close to a bench scenario are marked near_bench and used for training only.
 Prints counts only. Writes master/{recordings.jsonl,conversations.csv,debriefs.csv,cases.jsonl,summary.json}. Private: farmer text."""
 import collections, csv, hashlib, json, os, re
-csv.field_size_limit(10**9); os.umask(0o077); A = os.environ["AGRI_ROOT"] + "/"; P = A + "private_artifacts/"; D = A + "data/release-deidentified/"; O = P + "textllm/master/"; cnt = collections.Counter
+csv.field_size_limit(10**9); os.umask(0o077); A = os.environ["AGRI_ROOT"] + "/"; P = A + "private_artifacts/"; D = A + "data/release-deidentified/"; O = P + "textllm/master/"; os.makedirs(O, exist_ok=True); cnt = collections.Counter
 rd = lambda p: list(csv.DictReader(open(p, encoding="utf-8-sig"))); C = {c["release_id"]: c for c in rd(D + "cases.csv")}; fold = {k[9:] for k in json.load(open(P + "folds.json"))["fold"] if k.startswith("scenario:")}; MAP = {r["item_id"]: r for r in rd(P + "stt/recording_map.csv")}
 BAD = {"debrief": {"debrief_repeats_conversation", "debrief_empty_or_nothing", "wrong_slot", "duplicate_audio", "placeholder_form"}, "conversation": {"wrong_slot", "duplicate_audio", "placeholder_form"}}; MIN = dict(conversation=40, debrief=12); REC = []
 def put(rid, kind, half, case, am, en, flags, item=None, seconds=None, clear=None):
@@ -69,7 +69,3 @@ n = cnt((r["kind"], r["use"], r["reason"]) for r in REC); [print("  ", *k, "|", 
 for s in ("train", "val", "test"): cases([r for r in REC if r["split"] == s], s + f" ({len({r['scenario_id'] for r in REC if r['split'] == s})} scenarios)")
 print("ready cases with several recordings of one kind", {k: sum(len(v[k]) > 1 for v in by.values()) for k in ("conversation", "debrief")}, "| words", sum(r["words"] for r in REC if r["use"] == "use")); json.dump({" / ".join(k): v for k, v in n.items()}, open(O + "summary.json", "w"), indent=1)
 S = collections.defaultdict(set); [S[r["scenario_id"]].add(r["split"]) for r in REC if r["split"]]; print("CHECK scenarios in two splits", sum(len(v) > 1 for v in S.values()), "| near-bench ready, by split", dict(cnt(r["split"] for r in REC if r["near_bench"] and r["use"] == "use")), "| ready not released", sum(r["use"] == "use" and MAP.get(str(r["item_id"]), {}).get("in_release", "1") != "1" for r in REC))
-# how good were the guessed pairs?
-it = {r["file"]: r["item_id"] for r in aud}; case = lambda f: MAP[it[f]]["case_id"]
-for name, L in (("v1 pairs used", [(x["conversation"].split("audio:")[1], x["debrief"].split("audio:")[1], x["link"]) for x in map(json.loads, open(O + "old_guessed/cases.jsonl", encoding="utf-8")) if x["link"] in ("order only", "order and similarity")]), ("similarity file", [(c, d, "all") for d, c in json.load(open(P + "stt/recheck/pairs.json")).items()])):
-    for t in sorted({x[2] for x in L}): X = [x for x in L if x[2] == t]; print("guessed,", name, t, len(X), "wrong", sum(case(c) != case(d) for c, d, _ in X))
